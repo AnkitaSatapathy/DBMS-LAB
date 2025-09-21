@@ -1,0 +1,185 @@
+SQL> create table student_3400 (student_id number,student_name varchar(10),major varchar(30),graduation_year number);
+create table student_3400 (student_id number,student_name varchar(10),major varchar(30),graduation_year number)
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> create table students_3400 (student_id number,student_name varchar(10),major varchar(30),graduation_year number);
+
+Table created.
+
+SQL> insert into students_3400 values(1,'Alice','Computer Science',2023);
+
+1 row created.
+
+SQL> insert into students_3400 values(2,'Bob','Mathematics',2024);
+
+1 row created.
+
+SQL> insert into students_3400 values(3,'Charlie','Physics',2022);
+
+1 row created.
+
+SQL> insert into students_3400 values(4,'David','Biology',2023);
+
+1 row created.
+
+SQL> insert into students_3400 values(5,'Emily','Chemistry',2024);
+
+1 row created.
+
+SQL> set linesize 200;
+SQL> select * from students_3400;
+
+STUDENT_ID STUDENT_NA MAJOR                          GRADUATION_YEAR                                                                                                                                    
+---------- ---------- ------------------------------ ---------------                                                                                                                                    
+         1 Alice      Computer Science                          2023                                                                                                                                    
+         2 Bob        Mathematics                               2024                                                                                                                                    
+         3 Charlie    Physics                                   2022                                                                                                                                    
+         4 David      Biology                                   2023                                                                                                                                    
+         5 Emily      Chemistry                                 2024                                                                                                                                    
+
+SQL> create table grades_3400(student_id number,course_id number,grade varchar(10));
+
+Table created.
+
+SQL> insert into grades_3400 values(1,101,'A');
+
+1 row created.
+
+SQL> insert into grades_3400 values(1,102,'B');
+
+1 row created.
+
+SQL> insert into grades_3400 values(2,101,'B+');
+
+1 row created.
+
+SQL> insert into grades_3400 values(2,102,'A-');
+
+1 row created.
+
+SQL> insert into grades_3400 values(3,101,'C');
+
+1 row created.
+
+SQL> insert into grades_3400 values(3,102,'A');
+
+1 row created.
+
+SQL> insert into grades_3400 values(4,101,'A');
+
+1 row created.
+
+SQL> insert into grades_3400 values(4,102,'A-');
+
+1 row created.
+
+SQL> insert into grades_3400 values(5,101,'B+');
+
+1 row created.
+
+SQL> insert into grades_3400 values(5,102,'B+');
+
+1 row created.
+
+SQL> select * from grades_3400;
+
+STUDENT_ID  COURSE_ID GRADE                                                                                                                                                                             
+---------- ---------- ----------                                                                                                                                                                        
+         1        101 A                                                                                                                                                                                 
+         1        102 B                                                                                                                                                                                 
+         2        101 B+                                                                                                                                                                                
+         2        102 A-                                                                                                                                                                                
+         3        101 C                                                                                                                                                                                 
+         3        102 A                                                                                                                                                                                 
+         4        101 A                                                                                                                                                                                 
+         4        102 A-                                                                                                                                                                                
+         5        101 B+                                                                                                                                                                                
+         5        102 B+                                                                                                                                                                                
+
+10 rows selected.
+
+SQL> alter table students_3400 add primary key (student_id);
+
+Table altered.
+
+SQL> alter table grades_3400 add constraint c7 foreign key(student_id) references students_3400(student_id);
+
+Table altered.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> select * from students_3400;
+
+STUDENT_ID STUDENT_NA MAJOR                          GRADUATION_YEAR                                                                                                                                    
+---------- ---------- ------------------------------ ---------------                                                                                                                                    
+         1 Alice      Computer Science                          2023                                                                                                                                    
+         2 Bob        Mathematics                               2024                                                                                                                                    
+         3 Charlie    Physics                                   2022                                                                                                                                    
+         4 David      Biology                                   2023                                                                                                                                    
+         5 Emily      Chemistry                                 2024                                                                                                                                    
+
+SQL> select * from grades_3400;
+
+STUDENT_ID  COURSE_ID GRADE                                                                                                                                                                             
+---------- ---------- ----------                                                                                                                                                                        
+         1        101 A                                                                                                                                                                                 
+         1        102 B                                                                                                                                                                                 
+         2        101 B+                                                                                                                                                                                
+         2        102 A-                                                                                                                                                                                
+         3        101 C                                                                                                                                                                                 
+         3        102 A                                                                                                                                                                                 
+         4        101 A                                                                                                                                                                                 
+         4        102 A-                                                                                                                                                                                
+         5        101 B+                                                                                                                                                                                
+         5        102 B+                                                                                                                                                                                
+
+10 rows selected.
+
+SQL> alter table students_3400 rename STUDENT_NAME TO NAME;
+alter table students_3400 rename STUDENT_NAME TO NAME
+                                 *
+ERROR at line 1:
+ORA-14155: missing PARTITION or SUBPARTITION keyword 
+
+
+SQL> alter table students_3400 rename column STUDENT_NAME TO NAME;
+
+Table altered.
+
+SQL> select * from students_3400;
+
+STUDENT_ID NAME       MAJOR                          GRADUATION_YEAR                                                                                                                                    
+---------- ---------- ------------------------------ ---------------                                                                                                                                    
+         1 Alice      Computer Science                          2023                                                                                                                                    
+         2 Bob        Mathematics                               2024                                                                                                                                    
+         3 Charlie    Physics                                   2022                                                                                                                                    
+         4 David      Biology                                   2023                                                                                                                                    
+         5 Emily      Chemistry                                 2024                                                                                                                                    
+
+SQL> select * from grades_3400;
+
+STUDENT_ID  COURSE_ID GRADE                                                                                                                                                                             
+---------- ---------- ----------                                                                                                                                                                        
+         1        101 A                                                                                                                                                                                 
+         1        102 B                                                                                                                                                                                 
+         2        101 B+                                                                                                                                                                                
+         2        102 A-                                                                                                                                                                                
+         3        101 C                                                                                                                                                                                 
+         3        102 A                                                                                                                                                                                 
+         4        101 A                                                                                                                                                                                 
+         4        102 A-                                                                                                                                                                                
+         5        101 B+                                                                                                                                                                                
+         5        102 B+                                                                                                                                                                                
+
+10 rows selected.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> spool off

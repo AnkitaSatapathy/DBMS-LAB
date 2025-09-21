@@ -1,0 +1,257 @@
+SQL> create table Employees_3400 (employee_id number PRIMARY KEY,name varchar(10),age number,department_id number);
+
+Table created.
+
+SQL> insert into Employees_3400 values(1,'John',30,1);
+
+1 row created.
+
+SQL> insert into Employees_3400 values(2,'Alice',35,2);
+
+1 row created.
+
+SQL> insert into Employees_3400 values(3,'Bob',28,1);
+
+1 row created.
+
+SQL> insert into Employees_3400 values(4,'Emily',32,3);
+
+1 row created.
+
+SQL> insert into Employees_3400 values(5,'Michael',40,2);
+
+1 row created.
+
+SQL> insert into Employees_3400 values(6,'Sarah',27,1);
+
+1 row created.
+
+SQL> insert into Employees_3400 values(7,'David',33,3);
+
+1 row created.
+
+SQL> set linesize 200;
+SQL> select * from Employees_3400;
+
+EMPLOYEE_ID NAME              AGE DEPARTMENT_ID                                                                                                                                                         
+----------- ---------- ---------- -------------                                                                                                                                                         
+          1 John               30             1                                                                                                                                                         
+          2 Alice              35             2                                                                                                                                                         
+          3 Bob                28             1                                                                                                                                                         
+          4 Emily              32             3                                                                                                                                                         
+          5 Michael            40             2                                                                                                                                                         
+          6 Sarah              27             1                                                                                                                                                         
+          7 David              33             3                                                                                                                                                         
+
+7 rows selected.
+
+
+SQL> create table Departments_3400(department_id number,department_name varchar(10));
+
+Table created.
+
+SQL> insert into Departments_3400 values(1,'IT');
+
+1 row created.
+
+SQL> insert into Departments_3400 values(2,'HR');
+
+1 row created.
+
+SQL> insert into Departments_3400 values(3,'Finance');
+
+1 row created.
+
+SQL> select * from Departments_3400;
+
+DEPARTMENT_ID DEPARTMENT                                                                                                                                                                                
+------------- ----------                                                                                                                                                                                
+            1 IT                                                                                                                                                                                        
+            2 HR                                                                                                                                                                                        
+            3 Finance                                                                                                                                                                                   
+
+
+SQL> create table salaries_3400(salary_id number primary key,employee_id number references Employees_3400(Employee_id),amount number);
+
+Table created.
+
+SQL> insert into salaries_3400 values(1,1,60000);
+
+1 row created.
+
+SQL> insert into salaries_3400 values(2,2,65000);
+
+1 row created.
+
+SQL> insert into salaries_3400 values(3,3,58000);
+
+1 row created.
+
+SQL> insert into salaries_3400 values(4,4,62000);
+
+1 row created.
+
+SQL> insert into salaries_3400 values(5,5,70000);
+
+1 row created.
+
+SQL> insert into salaries_3400 values(6,6,55000);
+
+1 row created.
+
+SQL> insert into salaries_3400 values(7,7,63000);
+
+1 row created.
+
+SQL> select * from salaries_3400;
+
+ SALARY_ID EMPLOYEE_ID     AMOUNT                                                                                                                                                                       
+---------- ----------- ----------                                                                                                                                                                       
+         1           1      60000                                                                                                                                                                       
+         2           2      65000                                                                                                                                                                       
+         3           3      58000                                                                                                                                                                       
+         4           4      62000                                                                                                                                                                       
+         5           5      70000                                                                                                                                                                       
+         6           6      55000                                                                                                                                                                       
+         7           7      63000                                                                                                                                                                       
+
+7 rows selected.
+
+SQL> select department_name from departments_3400;
+
+DEPARTMENT                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+IT                                                                                                                                                                                                      
+HR                                                                                                                                                                                                      
+Finance                                                                                                                                                                                                 
+
+SQL> Select name,age from Employees_3400;
+
+NAME              AGE                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+John               30                                                                                                                                                                                   
+Alice              35                                                                                                                                                                                   
+Bob                28                                                                                                                                                                                   
+Emily              32                                                                                                                                                                                   
+Michael            40                                                                                                                                                                                   
+Sarah              27                                                                                                                                                                                   
+David              33                                                                                                                                                                                   
+
+7 rows selected.
+
+SQL> select department_id,avg(age) from Employees_3400 group by department_id;
+
+DEPARTMENT_ID   AVG(AGE)                                                                                                                                                                                
+------------- ----------                                                                                                                                                                                
+            1 28.3333333                                                                                                                                                                                
+            2       37.5                                                                                                                                                                                
+            3       32.5                                                                                                                                                                                
+
+SQL> select department_id,count(*) from Employees_id group by department_id;
+select department_id,count(*) from Employees_id group by department_id
+                                   *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select department_id,count(*) from Employees_3400 group by department_id;
+
+DEPARTMENT_ID   COUNT(*)                                                                                                                                                                                
+------------- ----------                                                                                                                                                                                
+            1          3                                                                                                                                                                                
+            2          2                                                                                                                                                                                
+            3          2                                                                                                                                                                                
+
+SQL> SELECT e.name
+  2  FROM Employees_3400 e
+  3  JOIN Salaries_3400 s ON e.employee_id = s.employee_id
+  4  WHERE s.amount > (
+  5    SELECT MAX(amount)
+  6    FROM Salaries_3400
+  7    WHERE employee_id IN (
+  8      SELECT employee_id
+  9      FROM Employees_3400
+ 10      WHERE department_id = (
+ 11        SELECT department_id
+ 12        FROM Departments_3400
+ 13        WHERE department_name = 'HR'
+ 14      )
+ 15    )
+ 16  );
+
+no rows selected
+
+SQL> SELECT e.name, s.amount AS lowest_salary
+  2  FROM Employees_3400 e
+  3  JOIN Salaries_3400 s ON e.employee_id = s.employee_id
+  4  JOIN (
+  5    SELECT department_id, MIN(amount) AS min_salary
+  6    FROM Salaries_3400
+  7    GROUP BY department_id
+  8  ) AS min_salaries ON s.department_id = min_salaries.department_id
+  9  AND s.amount = min_salaries.min_salary;
+) AS min_salaries ON s.department_id = min_salaries.department_id
+  *
+ERROR at line 8:
+ORA-00905: missing keyword 
+
+
+SQL> SELECT e1.name
+  2  FROM Employees_3400 e1
+  3  WHERE EXISTS (
+  4    SELECT 1
+  5    FROM Employees_3400 e2
+  6    WHERE e1.employee_id <> e2.employee_id
+  7    AND e1.age = e2.age
+  8  );
+
+no rows selected
+
+SQL> SELECT e.name, s.amount
+  2  FROM Employees_3400 e
+  3  JOIN Salaries_3400 s ON e.employee_id = s.employee_id
+  4  WHERE s.amount > (
+  5    SELECT MAX(amount)
+  6    FROM Salaries_3400
+  7    WHERE employee_id IN (
+  8      SELECT employee_id
+  9      FROM Employees_3400
+ 10      WHERE department_id = (
+ 11        SELECT department_id
+ 12        FROM Departments_3400
+ 13        WHERE department_name = 'TT'
+ 14      )
+ 15    )
+ 16  );
+
+no rows selected
+
+SQL> select department_name,count(*) from employees_3400 group by department_id;
+select department_name,count(*) from employees_3400 group by department_id
+       *
+ERROR at line 1:
+ORA-00904: "DEPARTMENT_NAME": invalid identifier 
+
+
+SQL> select department_id,count(*) from employees_3400 group by department_id;
+
+DEPARTMENT_ID   COUNT(*)                                                                                                                                                                                
+------------- ----------                                                                                                                                                                                
+            1          3                                                                                                                                                                                
+            2          2                                                                                                                                                                                
+            3          2                                                                                                                                                                                
+
+SQL> SELECT AVG(amount) AS average_salary
+  2  FROM Salaries_3400 s
+  3  JOIN Employees_3400 e ON s.employee_id = e.employee_id
+  4  WHERE e.age >= 30;
+
+AVERAGE_SALARY                                                                                                                                                                                          
+--------------                                                                                                                                                                                          
+         64000                                                                                                                                                                                          
+
+SQL> commit;
+
+Commit complete.
+
+SQL> spool off

@@ -1,0 +1,1192 @@
+SQL> CREATE TABLE CUSTOMERS_3400(CUSTOMERID NUMBER,FIRSTNAME VARCHAR(10),LASTNAME VARCHAR(10),EMAIL VARCHAR(30),PHONE NUMBER);
+
+Table created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(101,'ALICE','JOHNSON','alice@example.com',1234567890);
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(102,'BOB','SMITH','bob@example.com',9876543210);
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(103,'CHARLIE','BROWN','charlie@example.com',4567890123);
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(104,'DAVID','WILSON','david@example.com',7890123456);
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(105,'EMMA','LEE','emma@example.com',0123456789);
+
+1 row created.
+
+SQL> SET LINESIZE 200;
+SQL> SELECT * FROM CUSTOMERS_3400;
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE                                                                                                                              
+---------- ---------- ---------- ------------------------------ ----------                                                                                                                              
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                                                                                                              
+       102 BOB        SMITH      bob@example.com                9876543210                                                                                                                              
+       103 CHARLIE    BROWN      charlie@example.com            4567890123                                                                                                                              
+       104 DAVID      WILSON     david@example.com              7890123456                                                                                                                              
+       105 EMMA       LEE        emma@example.com                123456789                                                                                                                              
+
+
+
+SQL> CREATE TABLE ORDERS_3400(ORDERID NUMBER,CUSTOMERID NUMBER,EMPLOYEEID NUMBER,PRODUCTID NUMBER,QUANTITY NUMBER,ORDERDATE DATE);
+
+Table created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(1,101,1,1,2,to_date('2023-01-05','yyyy-mm-dd'));
+
+1 row created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(2,102,2,2,1,to_date('2023-01-10','yyyy-mm-dd'));
+
+1 row created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(3,103,3,3,3,to_date('2023-01-15','yyyy-mm-dd'));
+
+1 row created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(4,104,4,4,4,to_date('2023-01-20','yyyy-mm-dd'));
+
+1 row created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(5,105,5,5,1,to_date('2023-01-25','yyyy-mm-dd'));
+
+1 row created.
+
+SQL> SELECT * FROM ORDERS_3400;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                                                                                        
+---------- ---------- ---------- ---------- ---------- ---------                                                                                                                                        
+         1        101          1          1          2 05-JAN-23                                                                                                                                        
+         2        102          2          2          1 10-JAN-23                                                                                                                                        
+         3        103          3          3          3 15-JAN-23                                                                                                                                        
+         4        104          4          4          4 20-JAN-23                                                                                                                                        
+         5        105          5          5          1 25-JAN-23                                                                                                                                        
+
+
+SQL> CREATE TABLE PRODUCTS_3400(PRODUCTID NUMBER,PRODUCTNAME VARCHAR(20),CATEGORY VARCHAR(20),PRICE NUMBER);
+
+Table created.
+
+SQL> INSERT INTO PRODUCTS_3400 VALUES(1,'LAPTOP','ELECTRONICS',800);
+
+1 row created.
+
+SQL> INSERT INTO PRODUCTS_3400 VALUES(2,'SMARTPHONE','ELECTRONICS',600);
+
+1 row created.
+
+SQL> INSERT INTO PRODUCTS_3400 VALUES(3,'TABLET','ELECTRONICS',400);
+
+1 row created.
+
+SQL> INSERT INTO PRODUCTS_3400 VALUES(4,'HEADPHONES','ELECTRONICS',100);
+
+1 row created.
+
+SQL> INSERT INTO PRODUCTS_3400 VALUES(5,'DESK','FURNITURE',200);
+
+1 row created.
+
+SQL> SELECT * FROM PRODUCTS_3400;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE                                                                                                                                         
+---------- -------------------- -------------------- ----------                                                                                                                                         
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+
+
+SQL> CREATE TABLE EMPLOYEES_3400(EMPLOYEEID NUMBER,FIRSTNAME VARCHAR(10),LASTNAME VARCHAR(10),DEPARTMENT VARCHAR(15),SALARY NUMBER);
+
+Table created.
+
+SQL> INSERT INTO EMPLOYEES_3400 VALUES(1,'JOHN','DOE','SALES',60000);
+
+1 row created.
+
+SQL> INSERT INTO EMPLOYEES_3400 VALUES(2,'JANE','SMITH','MARKETING',55000);
+
+1 row created.
+
+SQL> INSERT INTO EMPLOYEES_3400 VALUES(3,'MIKE','JOHNSON','IT',65000);
+
+1 row created.
+
+SQL> INSERT INTO EMPLOYEES_3400 VALUES(4,'EMILY','BROWN','HR',50000);
+
+1 row created.
+
+SQL> INSERT INTO EMPLOYEES_3400 VALUES(5,'CHRIS','BROWN','SALES',62000);
+
+1 row created.
+
+SQL> SELECT * FROM EMPLOYEES_3400;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                60000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            55000                                                                                                                                             
+         3 MIKE       JOHNSON    IT                   65000                                                                                                                                             
+         4 EMILY      BROWN      HR                   50000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                62000                                                                                                                                             
+
+SQL> ALTER TABLE CUSTOMERS_3400 add ADDRESS VARCHAR(30);
+
+Table altered.
+
+SQL> SELECT * FROM CUSTOMERS_3400;
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                                                                                      
+---------- ---------- ---------- ------------------------------ ---------- ------------------------------                                                                                               
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                                                                                                              
+       102 BOB        SMITH      bob@example.com                9876543210                                                                                                                              
+       103 CHARLIE    BROWN      charlie@example.com            4567890123                                                                                                                              
+       104 DAVID      WILSON     david@example.com              7890123456                                                                                                                              
+       105 EMMA       LEE        emma@example.com                123456789                                                                                                                              
+
+SQL> ALTER TABLE PRODUCTS_3400 add DESCRIPTION VARCHAR(30);
+
+Table altered.
+
+SQL> SELECT * FROM PRODUCTS_3400;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+
+SQL> ALTER TABLE ORDERS_3400 DROP COLUMN QUANTITY;
+
+Table altered.
+
+SQL> SELECT * FROM ORDERS_3400;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID ORDERDATE                           
+---------- ---------- ---------- ---------- ---------                           
+         1        101          1          1 05-JAN-23                           
+         2        102          2          2 10-JAN-23                           
+         3        103          3          3 15-JAN-23                           
+         4        104          4          4 20-JAN-23                           
+         5        105          5          5 25-JAN-23      
+
+SQL> ALTER TABLE CUSTOMERS_3400 MODIFY FIRSTNAME VARCHAR(10) NOT NULL;
+
+Table altered.
+
+SQL> ALTER TABLE CUSTOMERS_3400 MODIFY EMAIL VARCHAR(30) UNIQUE;
+
+Table altered.
+
+SQL> ALTER TABLE PRODUCTS_3400 ADD PRIMARY KEY(PRODUCTID);
+
+Table altered.
+
+SQL> ALTER TABLE EMPLOYEES_3400 MODIFY LASTNAME VARCHAR(10) NOT NULL;
+
+Table altered.
+
+SQL> ALTER TABLE EMPLOYEES_3400 MODIFY DEPARTMENT VARCHAR(15) NOT NULL;
+
+Table altered.
+
+SQL> ALTER TABLE PRODUCTS_3400 MODIFY PRODUCTNAME VARCHAR(20) NOT NULL;
+
+Table altered.
+
+SQL> ALTER TABLE CUSTOMERS_3400 MODIFY CUSTOMERID NUMBER UNIQUE;
+
+Table altered.
+
+SQL> ALTER TABLE ORDERS_3400 ADD UNIQUE(EMPLOYEEID,PRODUCTID);
+
+Table altered.
+
+SQL> ALTER TABLE PRODUCTS_3400 ADD UNIQUE (CATEGORY);
+ALTER TABLE PRODUCTS_3400 ADD UNIQUE (CATEGORY)
+*
+ERROR at line 1:
+ORA-02299: cannot validate (CSE23.SYS_C007443) - duplicate keys found 
+
+
+SQL> ALTER TABLE EMPLOYEES_3400 ADD PRIMARY KEY(EMPLOYEEID);
+
+Table altered.
+
+SQL> ALTER TABLE ORDERS_3400 ADD PRIMARY KEY(ORDERID,CUSTOMERID);
+
+Table altered.
+
+SQL> ALTER TABLE PRODUCTS_3400 ADD PRIMARY KEY(PRODUCTID);
+
+Table altered.
+
+SQL> ALTER TABLE ORDERS_3400 ADD CONSTRAINT C FOREIGN KEY(CUSTOMERID) REFERENCES CUSTOMERS_3400(CUSTOMERID);
+
+Table altered.
+
+SQL> ALTER TABLE ORDERS_3400 ADD CONSTRAINT C1 FOREIGN KEY(EMPLOYEEID) REFERENCES EMPLOYEES_3400(EMPLOYEEID);
+
+Table altered.
+
+SQL> ALTER TABLE ORDERS_3400 ADD CONSTRAINT C6 FOREIGN KEY(PRODUCTID) REFERENCES PRODUCTS_3400(PRODUCTID);
+
+Table altered.
+
+SQL> ALTER TABLE EMPLOYEES_3400 ADD CHECK (SALARY>0);
+
+Table altered.
+
+SQL> ALTER TABLE PRODUCTS_3400 ADD CHECK (PRICE>0);
+
+Table altered.
+
+SQL> ALTER TABLE ORDERS_3400 ADD CHECK (QUANTITY>=1);
+
+Table altered.
+
+SQL> ALTER TABLE EMPLOYEES_3400 MODIFY DEPARTMENT DEFAULT 'UNKNOWN';
+
+Table altered.
+
+SQL> ALTER TABLE ORDERS_3400 MODIFY QUANTITY DEFAULT '0';
+
+Table altered.
+
+SQL> ALTER TABLE PRODUCTS_3400 MODIFY CATEGORY DEFAULT 'GENERAL';
+
+Table altered.
+
+SQL> SELECT * FROM EMPLOYEES_3400;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                60000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            55000                                                                                                                                             
+         3 MIKE       JOHNSON    IT                   65000                                                                                                                                             
+         4 EMILY      BROWN      HR                   50000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                62000                                                                                                                                             
+
+SQL> SELECT * FROM PRODUCTS_3400;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+
+SQL> SELECT CUSTOMERID,FIRSTNAME FROM CUSTOMERS_3400;
+
+CUSTOMERID FIRSTNAME                                                                                                                                                                                    
+---------- ----------                                                                                                                                                                                   
+       101 ALICE                                                                                                                                                                                        
+       102 BOB                                                                                                                                                                                          
+       103 CHARLIE                                                                                                                                                                                      
+       104 DAVID                                                                                                                                                                                        
+       105 EMMA                                                                                                                                                                                         
+
+SQL> SELECT DISTINCT CATEGORY FROM PRODUCTS_3400;
+
+CATEGORY                                                                                                                                                                                                
+--------------------                                                                                                                                                                                    
+FURNITURE                                                                                                                                                                                               
+ELECTRONICS                                                                                                                                                                                             
+
+SQL> SELECT DISTINCT EMPLOYEEID,DEPARTMENT FROM EMPLOYEES_3400;
+
+EMPLOYEEID DEPARTMENT                                                                                                                                                                                   
+---------- ---------------                                                                                                                                                                              
+         1 SALES                                                                                                                                                                                        
+         2 MARKETING                                                                                                                                                                                    
+         3 IT                                                                                                                                                                                           
+         4 HR                                                                                                                                                                                           
+         5 SALES                                                                                                                                                                                        
+
+SQL> SELECT DISTINCT LASTNAME FROM EMPLOYEES_3400;
+
+LASTNAME                                                                                                                                                                                                
+----------                                                                                                                                                                                              
+DOE                                                                                                                                                                                                     
+SMITH                                                                                                                                                                                                   
+JOHNSON                                                                                                                                                                                                 
+BROWN                                                                                                                                                                                                   
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE DEPARTMENT='SALES';
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                60000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                62000                                                                                                                                             
+
+SQL> SELECT * FROM ORDERS_3400 WHERE QUANTITY>10;
+
+no rows selected
+
+SQL> SELECT * FROM PRODUCTS_3400 WHERE PRICE<500;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+
+SQL> SELECT * FROM EMPLOYEES_3400 ORDER BY SALARY DESC;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         3 MIKE       JOHNSON    IT                   65000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                62000                                                                                                                                             
+         1 JOHN       DOE        SALES                60000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            55000                                                                                                                                             
+         4 EMILY      BROWN      HR                   50000                                                                                                                                             
+
+SQL> SELECT * FROM ORDERS_3400 ORDER BY ORDERDATE ASC;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                                                                                        
+---------- ---------- ---------- ---------- ---------- ---------                                                                                                                                        
+         1        101          1          1          2 05-JAN-23                                                                                                                                        
+         2        102          2          2          1 10-JAN-23                                                                                                                                        
+         3        103          3          3          3 15-JAN-23                                                                                                                                        
+         4        104          4          4          4 20-JAN-23                                                                                                                                        
+         5        105          5          5          1 25-JAN-23                                                                                                                                        
+
+SQL> SELECT * FROM PRODUCTS_3400 ORDER BY PRODUCTNAME ASC;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE DEPARTMENT='SALES' AND SALARY>50000;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                60000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                62000                                                                                                                                             
+
+SQL> SELECT * FROM ORDERS_3400 WHERE QUANTITY>5 AND ORDERDATE>('01-JAN-2023');
+
+no rows selected
+
+SQL> SELECT * FROM PRODUCTS_3400 WHERE CATEGORY='ELECTRONICS' AND PRICE<1000;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE DEPARTMENT='SALES' OR DEPARTMENT='MARKETING';
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                60000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            55000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                62000                                                                                                                                             
+
+SQL> SELECT * FROM ORDERS_3400 WHERE QUANTITY>5 OR ORDERDATE>('01-JAN-2023');
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                                                                                        
+---------- ---------- ---------- ---------- ---------- ---------                                                                                                                                        
+         1        101          1          1          2 05-JAN-23                                                                                                                                        
+         2        102          2          2          1 10-JAN-23                                                                                                                                        
+         3        103          3          3          3 15-JAN-23                                                                                                                                        
+         4        104          4          4          4 20-JAN-23                                                                                                                                        
+         5        105          5          5          1 25-JAN-23                                                                                                                                        
+
+SQL>  SELECT * FROM PRODUCTS_3400 WHERE CATEGORY='ELECTRONICS' OR PRICE<1000;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE DEPARTMENT != 'HR';
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                60000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            55000                                                                                                                                             
+         3 MIKE       JOHNSON    IT                   65000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                62000                                                                                                                                             
+
+SQL> SELECT * FROM ORDERS_3400 WHERE QUANTITY != 1;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                                                                                        
+---------- ---------- ---------- ---------- ---------- ---------                                                                                                                                        
+         1        101          1          1          2 05-JAN-23                                                                                                                                        
+         3        103          3          3          3 15-JAN-23                                                                                                                                        
+         4        104          4          4          4 20-JAN-23                                                                                                                                        
+
+SQL> SELECT * FROM PRODUCTS_3400 WHERE CATEGORY != 'ELECTRONICS';
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+
+SQL>  INSERT INTO EMPLOYEES_3400 VALUES(6,'ANKITA','SATAPATHY','IT',82000);
+
+1 row created.
+
+SQL> SELECT * FROM EMPLOYEES_3400;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                60000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            55000                                                                                                                                             
+         3 MIKE       JOHNSON    IT                   65000                                                                                                                                             
+         4 EMILY      BROWN      HR                   50000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                62000                                                                                                                                             
+         6 ANKITA     SATAPATHY  IT                   82000                                                                                                                                             
+
+6 rows selected.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(106,'ANKITA','SATPATHY','ankita@example.com',9867342577,'BBSR');
+
+1 row created.
+
+SQL> SELECT * FROM CUSTOMERS_3400;
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                                                                                      
+---------- ---------- ---------- ------------------------------ ---------- ------------------------------                                                                                               
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                                                                                                              
+       102 BOB        SMITH      bob@example.com                9876543210                                                                                                                              
+       103 CHARLIE    BROWN      charlie@example.com            4567890123                                                                                                                              
+       104 DAVID      WILSON     david@example.com              7890123456                                                                                                                              
+       105 EMMA       LEE        emma@example.com                123456789                                                                                                                              
+       106 ANKITA     SATPATHY   ankita@example.com             9867342577 BBSR                                                                                                                         
+
+6 rows selected.
+
+SQL> INSERT INTO PRODUCTS_3400 VALUES(6,'CHAIR','FURNITURE',1250,'MADE OF WOOD');
+
+1 row created.
+
+SQL> SELECT * FROM PRODUCTS_3400;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+         6 CHAIR                FURNITURE                  1250 MADE OF WOOD                                                                                                                            
+
+6 rows selected.
+
+SQL> INSERT INTO EMPLOYEES_3400 VALUES(7,'YUKTI','DEY',NULL,70000);
+INSERT INTO EMPLOYEES_3400 VALUES(7,'YUKTI','DEY',NULL,70000)
+                                                  *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("CSE23"."EMPLOYEES_3400"."DEPARTMENT") 
+
+
+SQL> INSERT INTO ORDERS_3400 VALUES(6,NULL,6,6,2,to_date('2023-01-30','yyyy-mm-dd'));
+INSERT INTO ORDERS_3400 VALUES(6,NULL,6,6,2,to_date('2023-01-30','yyyy-mm-dd'))
+                                 *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("CSE23"."ORDERS_3400"."CUSTOMERID") 
+
+
+SQL> INSERT INTO PRODUCTS_3400 VALUES(7,'PEN',NULL,NULL,'FOR WRITING');
+
+1 row created.
+
+SQL> SELECT * FROM PRODUCTS_3400;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+         6 CHAIR                FURNITURE                  1250 MADE OF WOOD                                                                                                                            
+         7 PEN                                                  FOR WRITING                                                                                                                             
+
+7 rows selected.
+
+SQL> UPDATE EMPLOYEES_3400 SET SALARY=SALARY+(0.1*SALARY);
+
+6 rows updated.
+
+SQL> SELECT * FROM EMPLOYEES_3400;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                66000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            60500                                                                                                                                             
+         3 MIKE       JOHNSON    IT                   71500                                                                                                                                             
+         4 EMILY      BROWN      HR                   55000                                                                                                                                             
+         5 CHRIS      BROWN      SALES                68200                                                                                                                                             
+         6 ANKITA     SATAPATHY  IT                   90200                                                                                                                                             
+
+6 rows selected.
+
+SQL> UPDATE CUSTOMERS_3400 SET EMAIL='ankitasata@example.com' WHERE FIRSTNAME='ANKITA';
+
+1 row updated.
+
+SQL> SELECT * FROM CUSTOMERS_3400;
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                                                                                      
+---------- ---------- ---------- ------------------------------ ---------- ------------------------------                                                                                               
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                                                                                                              
+       102 BOB        SMITH      bob@example.com                9876543210                                                                                                                              
+       103 CHARLIE    BROWN      charlie@example.com            4567890123                                                                                                                              
+       104 DAVID      WILSON     david@example.com              7890123456                                                                                                                              
+       105 EMMA       LEE        emma@example.com                123456789                                                                                                                              
+       106 ANKITA     SATPATHY   ankitasata@example.com         9867342577 BBSR                                                                                                                         
+
+6 rows selected.
+
+SQL> UPDATE PRODUCTS_3400 SET PRICE=250 WHERE PRODUCTNAME='CHAIR';
+
+1 row updated.
+
+SQL> SELECT * FROM PRODUCTS_3400;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+         6 CHAIR                FURNITURE                   250 MADE OF WOOD                                                                                                                            
+         7 PEN                                                  FOR WRITING                                                                                                                             
+
+7 rows selected.
+
+SQL> DELETE FROM EMPLOYEES_3400 WHERE DEPARTMENT='HR';
+DELETE FROM EMPLOYEES_3400 WHERE DEPARTMENT='HR'
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (CSE23.C1) violated - child record found 
+
+
+SQL> DELETE FROM CUSTOMERS_3400 WHERE FIRSTNAME='ANKITA';
+
+1 row deleted.                                                         
+
+SQL> SELECT * FROM CUSTOMERS_3400;
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                                                                                      
+---------- ---------- ---------- ------------------------------ ---------- ------------------------------                                                                                               
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                                                                                                              
+       102 BOB        SMITH      bob@example.com                9876543210                                                                                                                              
+       103 CHARLIE    BROWN      charlie@example.com            4567890123                                                                                                                              
+       104 DAVID      WILSON     david@example.com              7890123456                                                                                                                              
+       105 EMMA       LEE        emma@example.com                123456789                                                                                                                              
+
+SQL> DELETE FROM PRODUCTS_3400 WHERE PRODUCTNAME='PEN';
+
+1 row deleted.
+
+SQL> SELECT * FROM PRODUCTS_3400;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+         6 CHAIR                FURNITURE                   250 MADE OF WOOD                                                                                                                            
+
+6 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE ROWNUM<=5 ORDER BY SALARY DESC;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         3 MIKE       JOHNSON    IT                   71500                                                                                                                                             
+         5 CHRIS      BROWN      SALES                68200                                                                                                                                             
+         1 JOHN       DOE        SALES                66000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            60500                                                                                                                                             
+         4 EMILY      BROWN      HR                   55000                                                                                                                                             
+
+SQL> SELECT * FROM PRODUCTS_3400 WHERE ROWNUM<=3 ORDER BY PRICE DESC;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+
+SQL> SELECT * FROM ORDERS_3400 WHERE ROWNUM<=10 ORDER BY QUANTITY DESC;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                                                                                        
+---------- ---------- ---------- ---------- ---------- ---------                                                                                                                                        
+         4        104          4          4          4 20-JAN-23                                                                                                                                        
+         3        103          3          3          3 15-JAN-23                                                                                                                                        
+         1        101          1          1          2 05-JAN-23                                                                                                                                        
+         5        105          5          5          1 25-JAN-23                                                                                                                                        
+         2        102          2          2          1 10-JAN-23                                                                                                                                        
+
+SQL> SELECT min(SALARY) as MINIMUM_SALARY from EMPLOYEES_3400;
+
+MINIMUM_SALARY                                                                                                                                                                                          
+--------------                                                                                                                                                                                          
+         55000                                                                                                                                                                                          
+
+
+SQL> SELECT max(PRICE) as MAXIMUM_PRICE from PRODUCTS_3400;
+
+MAXIMUM_PRICE                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+          800                                                                                                                                                                                           
+
+SQL> SELECT min(ORDERDATE) as EARLIEST from ORDERS_3400;
+
+EARLIEST                                                                                                                                                                                                
+---------                                                                                                                                                                                               
+05-JAN-23                                                                                                                                                                                               
+
+SQL> SELECT count(*) from EMPLOYEES_3400;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         6                                                                                                                                                                                              
+
+SQL> SELECT count(*) from PRODUCTS_3400;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         6                                                                                                                                                                                              
+
+SQL> SELECT count(*) from ORDERS_3400;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         5                                                                                                                                                                                              
+
+SQL> SELECT sum(SALARY) as TOTAL_SALARY from EMPLOYEES_3400;
+
+TOTAL_SALARY                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+      411400                                                                                                                                                                                            
+
+SQL> SELECT sum(QUANTITY) as TOTAL_QUANTITY from ORDERS_3400;
+
+TOTAL_QUANTITY                                                                                                                                                                                          
+--------------                                                                                                                                                                                          
+            11                                                                                                                                                                                          
+
+ 
+SQL> SELECT avg(SALARY) as AVERAGE_SALARY from EMPLOYEES_3400;
+
+AVERAGE_SALARY                                                                                                                                                                                          
+--------------                                                                                                                                                                                          
+    68566.6667                                                                                                                                                                                          
+
+SQL> SELECT avg(PRICE) as AVERAGE_PRICE from PRODUCTS_3400;
+
+AVERAGE_PRICE                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+   391.666667                                                                                                                                                                                           
+
+SQL> SELECT avg(QUANTITY) as AVERAGE_QUANTITY from ORDERS_3400;
+
+AVERAGE_QUANTITY                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+             2.2                                                                                                                                                                                        
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE LASTNAME LIKE 'S%';
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         2 JANE       SMITH      MARKETING            60500                                                                                                                                             
+         6 ANKITA     SATAPATHY  IT                   90200                                                                                                                                             
+
+
+SQL> SELECT * FROM CUSTOMERS_3400 WHERE EMAIL LIKE '%example.com%';
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                                                                                      
+---------- ---------- ---------- ------------------------------ ---------- ------------------------------                                                                                               
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                                                                                                              
+       102 BOB        SMITH      bob@example.com                9876543210                                                                                                                              
+       103 CHARLIE    BROWN      charlie@example.com            4567890123                                                                                                                              
+       104 DAVID      WILSON     david@example.com              7890123456                                                                                                                              
+       105 EMMA       LEE        emma@example.com                123456789                                                                                                                              
+
+SQL> SELECT * FROM PRODUCTS_3400 WHERE PRODUCTNAME LIKE '%PHONE%';
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         4 HEADPHONES           ELECTRONICS                 100                                                                                                                                         
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE FIRSTNAME LIKE '%A';
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         6 ANKITA     SATAPATHY  IT                   90200                                                                                                                                             
+
+SQL> SELECT * FROM CUSTOMERS_3400 WHERE LASTNAME LIKE 'J%N';
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                                                                                      
+---------- ---------- ---------- ------------------------------ ---------- ------------------------------                                                                                               
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                                                                                                              
+
+SQL> SELECT * FROM PRODUCTS_3400 WHERE PRODUCTNAME LIKE 'L%TOP';
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE DEPARTMENT IN ('SALES','MARKETING');
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         1 JOHN       DOE        SALES                66000                                                                                                                                             
+         2 JANE       SMITH      MARKETING            60500                                                                                                                                             
+         5 CHRIS      BROWN      SALES                68200                                                                                                                                             
+
+SQL> SELECT * FROM CUSTOMERS_3400 WHERE CUSTOMERID IN (101,103,105);
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                                                                                      
+---------- ---------- ---------- ------------------------------ ---------- ------------------------------                                                                                               
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                                                                                                              
+       103 CHARLIE    BROWN      charlie@example.com            4567890123                                                                                                                              
+       105 EMMA       LEE        emma@example.com                123456789                                                                                                                              
+
+SQL> SELECT * FROM PRODUCTS_3400 WHERE PRODUCTID IN (1,3,5);
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         1 LAPTOP               ELECTRONICS                 800                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+
+SQL> SELECT * FROM EMPLOYEES_3400 WHERE SALARY BETWEEN 50000 AND 60000;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY                                                                                                                                             
+---------- ---------- ---------- --------------- ----------                                                                                                                                             
+         4 EMILY      BROWN      HR                   55000                                                                                                                                             
+
+SQL> SELECT * FROM ORDERS_3400 WHERE ORDERDATE BETWEEN '01-JAN-23' AND '15-JAN-23';
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                                                                                        
+---------- ---------- ---------- ---------- ---------- ---------                                                                                                                                        
+         1        101          1          1          2 05-JAN-23                                                                                                                                        
+         2        102          2          2          1 10-JAN-23                                                                                                                                        
+         3        103          3          3          3 15-JAN-23                                                                                                                                        
+
+SQL> SELECT * FROM PRODUCTS_3400 WHERE PRICE BETWEEN 200 AND 600;
+
+ PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                                                                                             
+---------- -------------------- -------------------- ---------- ------------------------------                                                                                                          
+         2 SMARTPHONE           ELECTRONICS                 600                                                                                                                                         
+         3 TABLET               ELECTRONICS                 400                                                                                                                                         
+         5 DESK                 FURNITURE                   200                                                                                                                                         
+         6 CHAIR                FURNITURE                   250 MADE OF WOOD                                                                                                                            
+
+SQL> SELECT FIRSTNAME AS FIRST_NAME FROM EMPLOYEES_3400;
+
+FIRST_NAME                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+JOHN                                                                                                                                                                                                    
+JANE                                                                                                                                                                                                    
+MIKE                                                                                                                                                                                                    
+EMILY                                                                                                                                                                                                   
+CHRIS                                                                                                                                                                                                   
+ANKITA                                                                                                                                                                                                  
+
+6 rows selected.
+
+SQL> SELECT ORDERDATE AS DATE_ FROM ORDERS_3400;
+
+DATE_                                                                                                                                                                                                   
+---------                                                                                                                                                                                               
+05-JAN-23                                                                                                                                                                                               
+10-JAN-23                                                                                                                                                                                               
+15-JAN-23                                                                                                                                                                                               
+20-JAN-23                                                                                                                                                                                               
+25-JAN-23                                                                                                                                                                                               
+
+SQL> SELECT CATEGORY AS PRODUCT_CATEGORY FROM PRODUCTS_3400;
+
+PRODUCT_CATEGORY                                                                                                                                                                                        
+--------------------                                                                                                                                                                                    
+ELECTRONICS                                                                                                                                                                                             
+ELECTRONICS                                                                                                                                                                                             
+ELECTRONICS                                                                                                                                                                                             
+ELECTRONICS                                                                                                                                                                                             
+FURNITURE                                                                                                                                                                                               
+FURNITURE                                                                                                                                                                                               
+
+6 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES_3400 INNER JOIN ORDERS_3400 ON EMPLOYEES_3400.EMPLOYEEID=ORDERS_3400.EMPLOYEEID;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- ---------                                                                            
+         1 JOHN       DOE        SALES                66000          1        101          1          1          2 05-JAN-23                                                                            
+         2 JANE       SMITH      MARKETING            60500          2        102          2          2          1 10-JAN-23                                                                            
+         3 MIKE       JOHNSON    IT                   71500          3        103          3          3          3 15-JAN-23                                                                            
+         4 EMILY      BROWN      HR                   55000          4        104          4          4          4 20-JAN-23                                                                            
+         5 CHRIS      BROWN      SALES                68200          5        105          5          5          1 25-JAN-23                                                                            
+
+SQL> SELECT * FROM ORDERS_3400 LEFT JOIN CUSTOMERS_3400 ON ORDERS_3400.CUSTOMERID=CUSTOMERS_3400.CUSTOMERID;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                     
+---------- ---------- ---------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------ ---------- ------------------------------                              
+         1        101          1          1          2 05-JAN-23        101 ALICE      JOHNSON    alice@example.com              1234567890                                                             
+         2        102          2          2          1 10-JAN-23        102 BOB        SMITH      bob@example.com                9876543210                                                             
+         3        103          3          3          3 15-JAN-23        103 CHARLIE    BROWN      charlie@example.com            4567890123                                                             
+         4        104          4          4          4 20-JAN-23        104 DAVID      WILSON     david@example.com              7890123456                                                             
+         5        105          5          5          1 25-JAN-23        105 EMMA       LEE        emma@example.com                123456789                                                             
+
+
+SQL>  SELECT * FROM EMPLOYEES_3400 FULL JOIN ORDERS_3400 ON EMPLOYEES_3400.EMPLOYEEID=ORDERS_3400.EMPLOYEEID FULL JOIN PRODUCTS_3400 ON ORDERS_3400.PRODUCTID=PRODUCTS_3400.PRODUCTID;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE  PRODUCTID PRODUCTNAME          CATEGORY                  PRICE            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- --------- ---------- -------------------- -------------------- ----------            
+DESCRIPTION                                                                                                                                                                                             
+------------------------------                                                                                                                                                                          
+         1 JOHN       DOE        SALES                66000          1        101          1          1          2 05-JAN-23          1 LAPTOP               ELECTRONICS                 800            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+         2 JANE       SMITH      MARKETING            60500          2        102          2          2          1 10-JAN-23          2 SMARTPHONE           ELECTRONICS                 600            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+         3 MIKE       JOHNSON    IT                   71500          3        103          3          3          3 15-JAN-23          3 TABLET               ELECTRONICS                 400            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE  PRODUCTID PRODUCTNAME          CATEGORY                  PRICE            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- --------- ---------- -------------------- -------------------- ----------            
+DESCRIPTION                                                                                                                                                                                             
+------------------------------                                                                                                                                                                          
+         4 EMILY      BROWN      HR                   55000          4        104          4          4          4 20-JAN-23          4 HEADPHONES           ELECTRONICS                 100            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+         5 CHRIS      BROWN      SALES                68200          5        105          5          5          1 25-JAN-23          5 DESK                 FURNITURE                   200            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                      6 CHAIR                FURNITURE                   250            
+MADE OF WOOD                                                                                                                                                                                            
+                                                                                                                                                                                                        
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE  PRODUCTID PRODUCTNAME          CATEGORY                  PRICE            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- --------- ---------- -------------------- -------------------- ----------            
+DESCRIPTION                                                                                                                                                                                             
+------------------------------                                                                                                                                                                          
+         6 ANKITA     SATAPATHY  IT                   90200                                                                                                                                             
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+7 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES_3400 INNER JOIN ORDERS_3400 ON EMPLOYEES_3400.EMPLOYEEID=ORDERS_3400.EMPLOYEEID;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- ---------                                                                            
+         1 JOHN       DOE        SALES                66000          1        101          1          1          2 05-JAN-23                                                                            
+         2 JANE       SMITH      MARKETING            60500          2        102          2          2          1 10-JAN-23                                                                            
+         3 MIKE       JOHNSON    IT                   71500          3        103          3          3          3 15-JAN-23                                                                            
+         4 EMILY      BROWN      HR                   55000          4        104          4          4          4 20-JAN-23                                                                            
+         5 CHRIS      BROWN      SALES                68200          5        105          5          5          1 25-JAN-23                                                                            
+
+SQL> SELECT * FROM ORDERS_3400 INNER JOIN CUSTOMERS_3400 ON ORDERS_3400.CUSTOMERID=CUSTOMERS_3400.CUSTOMERID;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                     
+---------- ---------- ---------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------ ---------- ------------------------------                              
+         1        101          1          1          2 05-JAN-23        101 ALICE      JOHNSON    alice@example.com              1234567890                                                             
+         2        102          2          2          1 10-JAN-23        102 BOB        SMITH      bob@example.com                9876543210                                                             
+         3        103          3          3          3 15-JAN-23        103 CHARLIE    BROWN      charlie@example.com            4567890123                                                             
+         4        104          4          4          4 20-JAN-23        104 DAVID      WILSON     david@example.com              7890123456                                                             
+         5        105          5          5          1 25-JAN-23        105 EMMA       LEE        emma@example.com                123456789                                                             
+
+SQL> SELECT * FROM ORDERS_3400 INNER JOIN PRODUCTS_3400 ON ORDERS_3400.PRODUCTID=PRODUCTS_3400.PRODUCTID;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE  PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                            
+---------- ---------- ---------- ---------- ---------- --------- ---------- -------------------- -------------------- ---------- ------------------------------                                         
+         1        101          1          1          2 05-JAN-23          1 LAPTOP               ELECTRONICS                 800                                                                        
+         2        102          2          2          1 10-JAN-23          2 SMARTPHONE           ELECTRONICS                 600                                                                        
+         3        103          3          3          3 15-JAN-23          3 TABLET               ELECTRONICS                 400                                                                        
+         4        104          4          4          4 20-JAN-23          4 HEADPHONES           ELECTRONICS                 100                                                                        
+         5        105          5          5          1 25-JAN-23          5 DESK                 FURNITURE                   200                                                                        
+
+SQL> SELECT * FROM EMPLOYEES_3400 LEFT JOIN ORDERS_3400 ON EMPLOYEES_3400.EMPLOYEEID=ORDERS_3400.EMPLOYEEID;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- ---------                                                                            
+         1 JOHN       DOE        SALES                66000          1        101          1          1          2 05-JAN-23                                                                            
+         2 JANE       SMITH      MARKETING            60500          2        102          2          2          1 10-JAN-23                                                                            
+         3 MIKE       JOHNSON    IT                   71500          3        103          3          3          3 15-JAN-23                                                                            
+         4 EMILY      BROWN      HR                   55000          4        104          4          4          4 20-JAN-23                                                                            
+         5 CHRIS      BROWN      SALES                68200          5        105          5          5          1 25-JAN-23                                                                            
+         6 ANKITA     SATAPATHY  IT                   90200                                                                                                                                             
+
+6 rows selected.
+
+SQL> SELECT * FROM CUSTOMERS_3400 LEFT JOIN ORDERS_3400 ON CUSTOMERS_3400.CUSTOMERID=ORDERS_3400.CUSTOMERID;
+
+CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                           ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                              
+---------- ---------- ---------- ------------------------------ ---------- ------------------------------ ---------- ---------- ---------- ---------- ---------- ---------                              
+       101 ALICE      JOHNSON    alice@example.com              1234567890                                         1        101          1          1          2 05-JAN-23                              
+       102 BOB        SMITH      bob@example.com                9876543210                                         2        102          2          2          1 10-JAN-23                              
+       103 CHARLIE    BROWN      charlie@example.com            4567890123                                         3        103          3          3          3 15-JAN-23                              
+       104 DAVID      WILSON     david@example.com              7890123456                                         4        104          4          4          4 20-JAN-23                              
+       105 EMMA       LEE        emma@example.com                123456789                                         5        105          5          5          1 25-JAN-23                              
+
+SQL> SELECT * FROM EMPLOYEES_3400 LEFT JOIN ORDERS_3400 ON EMPLOYEES_3400.EMPLOYEEID=ORDERS_3400.EMPLOYEEID LEFT JOIN PRODUCTS_3400 ON ORDERS_3400.PRODUCTID=PRODUCTS_3400.PRODUCTID;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE  PRODUCTID PRODUCTNAME          CATEGORY                  PRICE            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- --------- ---------- -------------------- -------------------- ----------            
+DESCRIPTION                                                                                                                                                                                             
+------------------------------                                                                                                                                                                          
+         1 JOHN       DOE        SALES                66000          1        101          1          1          2 05-JAN-23          1 LAPTOP               ELECTRONICS                 800            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+         2 JANE       SMITH      MARKETING            60500          2        102          2          2          1 10-JAN-23          2 SMARTPHONE           ELECTRONICS                 600            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+         3 MIKE       JOHNSON    IT                   71500          3        103          3          3          3 15-JAN-23          3 TABLET               ELECTRONICS                 400            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE  PRODUCTID PRODUCTNAME          CATEGORY                  PRICE            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- --------- ---------- -------------------- -------------------- ----------            
+DESCRIPTION                                                                                                                                                                                             
+------------------------------                                                                                                                                                                          
+         4 EMILY      BROWN      HR                   55000          4        104          4          4          4 20-JAN-23          4 HEADPHONES           ELECTRONICS                 100            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+         5 CHRIS      BROWN      SALES                68200          5        105          5          5          1 25-JAN-23          5 DESK                 FURNITURE                   200            
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+         6 ANKITA     SATAPATHY  IT                   90200                                                                                                                                             
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+6 rows selected.
+
+SQL> SELECT * FROM ORDERS_3400 RIGHT JOIN PRODUCTS_3400 ON ORDERS_3400.PRODUCTID=PRODUCTS_3400.PRODUCTID;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE  PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                            
+---------- ---------- ---------- ---------- ---------- --------- ---------- -------------------- -------------------- ---------- ------------------------------                                         
+         1        101          1          1          2 05-JAN-23          1 LAPTOP               ELECTRONICS                 800                                                                        
+         2        102          2          2          1 10-JAN-23          2 SMARTPHONE           ELECTRONICS                 600                                                                        
+         3        103          3          3          3 15-JAN-23          3 TABLET               ELECTRONICS                 400                                                                        
+         4        104          4          4          4 20-JAN-23          4 HEADPHONES           ELECTRONICS                 100                                                                        
+         5        105          5          5          1 25-JAN-23          5 DESK                 FURNITURE                   200                                                                        
+                                                                          6 CHAIR                FURNITURE                   250 MADE OF WOOD                                                           
+
+6 rows selected.
+
+SQL> SELECT * FROM ORDERS_3400 RIGHT JOIN CUSTOMERS_3400 ON ORDERS_3400.CUSTOMERID=CUSTOMERS_3400.CUSTOMERID;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                     
+---------- ---------- ---------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------ ---------- ------------------------------                              
+         1        101          1          1          2 05-JAN-23        101 ALICE      JOHNSON    alice@example.com              1234567890                                                             
+         2        102          2          2          1 10-JAN-23        102 BOB        SMITH      bob@example.com                9876543210                                                             
+         3        103          3          3          3 15-JAN-23        103 CHARLIE    BROWN      charlie@example.com            4567890123                                                             
+         4        104          4          4          4 20-JAN-23        104 DAVID      WILSON     david@example.com              7890123456                                                             
+         5        105          5          5          1 25-JAN-23        105 EMMA       LEE        emma@example.com                123456789                                                             
+
+SQL> SELECT * FROM EMPLOYEES_3400 RIGHT JOIN ORDERS_3400 ON EMPLOYEES_3400.EMPLOYEEID=ORDERS_3400.EMPLOYEEID;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- ---------                                                                            
+         1 JOHN       DOE        SALES                66000          1        101          1          1          2 05-JAN-23                                                                            
+         2 JANE       SMITH      MARKETING            60500          2        102          2          2          1 10-JAN-23                                                                            
+         3 MIKE       JOHNSON    IT                   71500          3        103          3          3          3 15-JAN-23                                                                            
+         4 EMILY      BROWN      HR                   55000          4        104          4          4          4 20-JAN-23                                                                            
+         5 CHRIS      BROWN      SALES                68200          5        105          5          5          1 25-JAN-23                                                                            
+
+SQL> SELECT * FROM EMPLOYEES_3400 FULL JOIN ORDERS_3400 ON EMPLOYEES_3400.EMPLOYEEID=ORDERS_3400.EMPLOYEEID;
+
+EMPLOYEEID FIRSTNAME  LASTNAME   DEPARTMENT          SALARY    ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE                                                                            
+---------- ---------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- ---------                                                                            
+         1 JOHN       DOE        SALES                66000          1        101          1          1          2 05-JAN-23                                                                            
+         2 JANE       SMITH      MARKETING            60500          2        102          2          2          1 10-JAN-23                                                                            
+         3 MIKE       JOHNSON    IT                   71500          3        103          3          3          3 15-JAN-23                                                                            
+         4 EMILY      BROWN      HR                   55000          4        104          4          4          4 20-JAN-23                                                                            
+         5 CHRIS      BROWN      SALES                68200          5        105          5          5          1 25-JAN-23                                                                            
+         6 ANKITA     SATAPATHY  IT                   90200                                                                                                                                             
+
+6 rows selected.
+
+SQL> SELECT * FROM ORDERS_3400 FULL JOIN CUSTOMERS_3400 ON ORDERS_3400.CUSTOMERID=CUSTOMERS_3400.CUSTOMERID;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE CUSTOMERID FIRSTNAME  LASTNAME   EMAIL                               PHONE ADDRESS                                                     
+---------- ---------- ---------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------ ---------- ------------------------------                              
+         1        101          1          1          2 05-JAN-23        101 ALICE      JOHNSON    alice@example.com              1234567890                                                             
+         2        102          2          2          1 10-JAN-23        102 BOB        SMITH      bob@example.com                9876543210                                                             
+         3        103          3          3          3 15-JAN-23        103 CHARLIE    BROWN      charlie@example.com            4567890123                                                             
+         4        104          4          4          4 20-JAN-23        104 DAVID      WILSON     david@example.com              7890123456                                                             
+         5        105          5          5          1 25-JAN-23        105 EMMA       LEE        emma@example.com                123456789                                                             
+
+SQL>  SELECT * FROM ORDERS_3400 FULL JOIN PRODUCTS_3400 ON ORDERS_3400.PRODUCTID=PRODUCTS_3400.PRODUCTID;
+
+   ORDERID CUSTOMERID EMPLOYEEID  PRODUCTID   QUANTITY ORDERDATE  PRODUCTID PRODUCTNAME          CATEGORY                  PRICE DESCRIPTION                                                            
+---------- ---------- ---------- ---------- ---------- --------- ---------- -------------------- -------------------- ---------- ------------------------------                                         
+         1        101          1          1          2 05-JAN-23          1 LAPTOP               ELECTRONICS                 800                                                                        
+         2        102          2          2          1 10-JAN-23          2 SMARTPHONE           ELECTRONICS                 600                                                                        
+         3        103          3          3          3 15-JAN-23          3 TABLET               ELECTRONICS                 400                                                                        
+         4        104          4          4          4 20-JAN-23          4 HEADPHONES           ELECTRONICS                 100                                                                        
+         5        105          5          5          1 25-JAN-23          5 DESK                 FURNITURE                   200                                                                        
+                                                                          6 CHAIR                FURNITURE                   250 MADE OF WOOD                                                           
+
+6 rows selected.
+
+SQL> SELECT FIRSTNAME FROM EMPLOYEES_3400 UNION SELECT FIRSTNAME FROM CUSTOMERS_3400;
+
+FIRSTNAME                                                                                                                                                                                               
+----------                                                                                                                                                                                              
+ALICE                                                                                                                                                                                                   
+ANKITA                                                                                                                                                                                                  
+BOB                                                                                                                                                                                                     
+CHARLIE                                                                                                                                                                                                 
+CHRIS                                                                                                                                                                                                   
+DAVID                                                                                                                                                                                                   
+EMILY                                                                                                                                                                                                   
+EMMA                                                                                                                                                                                                    
+JANE                                                                                                                                                                                                    
+JOHN                                                                                                                                                                                                    
+MIKE                                                                                                                                                                                                    
+
+11 rows selected.
+
+SQL> SELECT DISTINCT PRODUCTNAME FROM PRODUCTS_3400;
+
+PRODUCTNAME                                                                                                                                                                                             
+--------------------                                                                                                                                                                                    
+DESK                                                                                                                                                                                                    
+TABLET                                                                                                                                                                                                  
+CHAIR                                                                                                                                                                                                   
+LAPTOP                                                                                                                                                                                                  
+SMARTPHONE                                                                                                                                                                                              
+HEADPHONES                                                                                                                                                                                              
+
+6 rows selected.
+
+SQL> SELECT CUSTOMERID FROM ORDERS_3400 UNION SELECT CUSTOMERID FROM CUSTOMERS_3400;
+
+CUSTOMERID                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+       101                                                                                                                                                                                              
+       102                                                                                                                                                                                              
+       103                                                                                                                                                                                              
+       104                                                                                                                                                                                              
+       105                                                                                                                                                                                              
+
+
+SQL> SELECT EMPLOYEEID,COUNT(*) FROM ORDERS_3400 GROUP BY(EMPLOYEEID);
+
+EMPLOYEEID   COUNT(*)                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1          1                                                                                                                                                                                   
+         2          1                                                                                                                                                                                   
+         4          1                                                                                                                                                                                   
+         5          1                                                                                                                                                                                   
+         3          1                                                                                                                                                                                   
+
+SQL> SELECT CATEGORY,COUNT(*) FROM PRODUCTS_3400 GROUP BY(CATEGORY);
+
+CATEGORY               COUNT(*)                                                                                                                                                                         
+-------------------- ----------                                                                                                                                                                         
+FURNITURE                     2                                                                                                                                                                         
+ELECTRONICS                   4                                                                                                                                                                         
+
+SQL> SELECT LASTNAME,COUNT(*) FROM CUSTOMERS_3400 GROUP BY(LASTNAME);
+
+LASTNAME     COUNT(*)                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+SMITH               1                                                                                                                                                                                   
+WILSON              1                                                                                                                                                                                   
+LEE                 1                                                                                                                                                                                   
+JOHNSON             1                                                                                                                                                                                   
+BROWN               1                                                                                                                                                                                   
+
+
+SQL> SELECT EMPLOYEEID,COUNT(*) FROM ORDERS_3400 GROUP BY(EMPLOYEEID) HAVING SUM(QUANTITY)>10;
+
+no rows selected
+
+SQL> SELECT PRODUCTID,COUNT(*) FROM PRODUCTS_3400 GROUP BY(PRODUCTID) HAVING AVG(PRICE)>500;
+
+ PRODUCTID   COUNT(*)                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1          1                                                                                                                                                                                   
+         2          1                                                                                                                                                                                   
+
+SQL> SELECT CUSTOMERID,COUNT(*) FROM ORDERS_3400 GROUP BY(CUSTOMERID) HAVING COUNT(QUANTITY)>2;
+
+no rows selected
+
+SQL> DROP TABLE ORDERS_3400;
+
+Table dropped.
+
+SQL> DROP TABLE CUSTOMERS_3400;
+
+Table dropped.
+
+SQL> DROP TABLE PRODUCTS_3400;
+
+Table dropped.
+
+SQL> DROP TABLE EMPLOYEES_3400;
+
+Table dropped.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,57 @@
+SQL> create table Student_3400(StudentID number,FirstName varchar(20),LastName varchar(20),Age number,Grade varchar(1));
+
+Table created.
+
+SQL> insert into Student_3400 values(1,'John','Doe',20,'A');
+
+1 row created.
+
+SQL> insert into Student_3400 values(2,'Jane','Smith',22,'B');
+
+1 row created.
+
+SQL> insert into Student_3400 values(3,'Tom','Jones',21,'C');
+
+1 row created.
+
+SQL> insert into Student_3400 values(4,'Sara','Williams',19,'A');
+
+1 row created.
+
+SQL> insert into Student_3400 values(5,'Mike','Johnson',23,'B');
+
+1 row created.
+
+SQL> insert into Student_3400 values(6,'Emily','Brown',20,'B');
+
+1 row created.
+
+SQL> set linesize 200;
+SQL> select * from Student_3400;
+
+ STUDENTID FIRSTNAME            LASTNAME                    AGE G                                                                                                                                       
+---------- -------------------- -------------------- ---------- -                                                                                                                                       
+         1 John                 Doe                          20 A                                                                                                                                       
+         2 Jane                 Smith                        22 B                                                                                                                                       
+         3 Tom                  Jones                        21 C                                                                                                                                       
+         4 Sara                 Williams                     19 A                                                                                                                                       
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         6 Emily                Brown                        20 B                                                                                                                                       
+
+6 rows selected.
+
+SQL> create table Courses_3400(CourseID number,CourseName varchar(20),StudentID number REFERENCES Student_3400(StudentID)CONSTRAINT C2 PRIMARY KEY(StudentID,CourseID));
+create table Courses_3400(CourseID number,CourseName varchar(20),StudentID number REFERENCES Student_3400(StudentID)CONSTRAINT C2 PRIMARY KEY(StudentID,CourseID))
+                                                                                                                                             *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> create table Courses_3400(CourseID number,CourseName varchar(20),StudentID number REFERENCES Student_3400(StudentID),CONSTRAINT C2 PRIMARY KEY(StudentID,CourseID));
+create table Courses_3400(CourseID number,CourseName varchar(20),StudentID number REFERENCES Student_3400(StudentID),CONSTRAINT C2 PRIMARY KEY(StudentID,CourseID))
+                                                                                                          *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> SPOOL OFF

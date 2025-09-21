@@ -1,0 +1,92 @@
+SQL> insert into Employee_List values(2,'Jane Smith','Developer',to_date('2022-02-15','yyyy-mm-dd'),70000);
+
+1 row created.
+
+SQL> insert into Employee_List values(3,'Bob Johnson','Analyst',to_date('2022-03-10','yyyy-mm-dd'),60000);
+
+1 row created.
+
+SQL> insert into Employee_List values(4,'Alice Brown','Designer',to_date('2022-04-05','yyyy-mm-dd'),75000);
+
+1 row created.
+
+SQL> insert into Employee_List values(5,'Charlie Wilson','Tester',to_date('2022-05-20','yyyy-mm-dd'),65000);
+
+1 row created.
+
+SQL> insert into Employee_List values(6,'Eva Martinez','Administrator',to_date('2022-06-15','yyyy-mm-dd'),70000);
+
+1 row created.
+
+SQL> insert into Employee_List values(7,'David Kim','Engineer',to_date('2022-07-01','yyyy-mm-dd'),85000);
+
+1 row created.
+
+SQL> insert into Employee_List values(8,'Grace Lee','Manager',to_date('2022-08-10','yyyy-mm-dd'),90000);
+
+1 row created.
+
+SQL> insert into Employee_List values(9,'Tom Mitchell','Developer',to_date('2022-09-05','yyyy-mm-dd'),72000);
+
+1 row created.
+
+SQL> insert into Employee_List values(10,'Emily Wang','Analyst',to_date('2022-10-15','yyyy-mm-dd'),62000);
+
+1 row created.
+
+SQL> describe Employee_List
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPLOYEE_ID                                        NUMBER(38)
+ EMPLOYEE_NAME                                      VARCHAR2(30)
+ JOB_TITLE                                          VARCHAR2(30)
+ HIRE_DATE                                          DATE
+ SALARY                                             NUMBER(38)
+
+SQL> Select * from Employee_List;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                            
+----------- ------------------------------ ------------------------------       
+HIRE_DATE     SALARY                                                            
+--------- ----------                                                            
+          2 Jane Smith                     Developer                            
+15-FEB-22      70000                                                            
+                                                                                
+          3 Bob Johnson                    Analyst                              
+10-MAR-22      60000                                                            
+                                                                                
+          4 Alice Brown                    Designer                             
+05-APR-22      75000                                                            
+                                                                                
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                            
+----------- ------------------------------ ------------------------------       
+HIRE_DATE     SALARY                                                            
+--------- ----------                                                            
+          5 Charlie Wilson                 Tester                               
+20-MAY-22      65000                                                            
+                                                                                
+          6 Eva Martinez                   Administrator                        
+15-JUN-22      70000                                                            
+                                                                                
+          7 David Kim                      Engineer                             
+01-JUL-22      85000                                                            
+                                                                                
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                            
+----------- ------------------------------ ------------------------------       
+HIRE_DATE     SALARY                                                            
+--------- ----------                                                            
+          8 Grace Lee                      Manager                              
+10-AUG-22      90000                                                            
+                                                                                
+          9 Tom Mitchell                   Developer                            
+05-SEP-22      72000                                                            
+                                                                                
+         10 Emily Wang                     Analyst                              
+15-OCT-22      62000                                                            
+                                                                                
+
+9 rows selected.
+
+SQL> SPOOL OFF

@@ -1,0 +1,274 @@
+
+SQL> CREATE TABLE CUSTOMERS_3400(CUSTOMER_ID NUMBER PRIMARY KEY,FIRST_NAME VARCHAR(10),LAST_NAME VARCHAR(10),EMAIL VARCHAR(30),PHONE_NUMBER NUMBER,CITY VARCHAR(20));
+
+Table created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(1, 'John', 'Doe', 'john.doe@example.com', 1234567890, 'New York');
+
+1 row created.
+
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(2, 'Jane', 'Smith', 'jane.smith@example.com', 9876543210, 'Los Angeles');
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES(3, 'Michael', 'Johnson', 'michael@example.com', 4567890123, 'Chicago');
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES (4, 'Emily', 'Brown', 'emily.b@example.com', 3216540987, 'Houston');
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS_3400 VALUES  (5, 'David', 'Lee', 'david.lee@example.com', 5551234567, 'San Francisco');
+
+1 row created.
+
+SQL> SET LINESIZE 200;
+SQL> SELECT * FROM CUSTOMERS_3400;
+
+CUSTOMER_ID FIRST_NAME LAST_NAME  EMAIL                          PHONE_NUMBER CITY                                                                                                                      
+----------- ---------- ---------- ------------------------------ ------------ --------------------                                                                                                      
+          1 John       Doe        john.doe@example.com             1234567890 New York                                                                                                                  
+          2 Jane       Smith      jane.smith@example.com           9876543210 Los Angeles                                                                                                               
+          3 Michael    Johnson    michael@example.com              4567890123 Chicago                                                                                                                   
+          4 Emily      Brown      emily.b@example.com              3216540987 Houston                                                                                                                   
+          5 David      Lee        david.lee@example.com            5551234567 San Francisco                                                                                                             
+
+
+
+SQL> CREATE TABLE ORDERS_3400(ORDER_ID NUMBER PRIMARY KEY,CUSTOMER_ID NUMBER,ORDER_DATE DATE,ORDER_TOTAL DECIMAL(10,2),STATUS VARCHAR(20));
+
+Table created.
+
+SQL> ALTER TABLE ORDERS_3400 ADD CONSTRAINT C FOREIGN KEY(CUSTOMER_ID) REFERENCES CUSTOMERS_3400(CUSTOMER_ID);
+
+Table altered.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(100,1,to_date('2024-03-10','yyyy-mm-dd'), 125.99,'Processing');
+
+1 row created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(101,2,to_date('2024-03-08','yyyy-mm-dd'), 79.50,'Shipped');
+
+1 row created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(102,3,to_date('2024-03-05','yyyy-mm-dd'), 210.25,'Delivered');
+
+1 row created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(103,4,to_date('2024-03-09','yyyy-mm-dd'), 159.99,'Processing');
+
+1 row created.
+
+SQL> INSERT INTO ORDERS_3400 VALUES(104,5,to_date('2024-03-07','yyyy-mm-dd'), 49.99,'Delivered');
+
+1 row created.
+
+SQL> SET LINESIZE 200;
+SQL> SELECT * FROM ORDERS_3400;
+
+  ORDER_ID CUSTOMER_ID ORDER_DAT ORDER_TOTAL STATUS                                                                                                                                                     
+---------- ----------- --------- ----------- --------------------                                                                                                                                       
+       100           1 10-MAR-24      125.99 Processing                                                                                                                                                 
+       101           2 08-MAR-24        79.5 Shipped                                                                                                                                                    
+       102           3 05-MAR-24      210.25 Delivered                                                                                                                                                  
+       103           4 09-MAR-24      159.99 Processing                                                                                                                                                 
+       104           5 07-MAR-24       49.99 Delivered                                                                                                                                                  
+
+SQL> SELECT * FROM CUSTOMERS_3400 WHERE FIRST_NAME='JOHN';
+
+no rows selected
+
+SQL> SELECT * FROM CUSTOMERS_3400 WHERE FIRST_NAME='John';
+
+CUSTOMER_ID FIRST_NAME LAST_NAME  EMAIL                          PHONE_NUMBER CITY                                                                                                                      
+----------- ---------- ---------- ------------------------------ ------------ --------------------                                                                                                      
+          1 John       Doe        john.doe@example.com             1234567890 New York                                                                                                                  
+
+SQL> SELECT CITY,COUNT(*) FROM CUSTOMERS_3400 GROUP BY CITY;
+
+CITY                   COUNT(*)                                                                                                                                                                         
+-------------------- ----------                                                                                                                                                                         
+San Francisco                 1                                                                                                                                                                         
+New York                      1                                                                                                                                                                         
+Los Angeles                   1                                                                                                                                                                         
+Chicago                       1                                                                                                                                                                         
+Houston                       1                                                                                                                                                                         
+
+SQL> SELECT EMAIL,CITY FROM CUSTOMERS_3400;
+
+EMAIL                          CITY                                                                                                                                                                     
+------------------------------ --------------------                                                                                                                                                     
+john.doe@example.com           New York                                                                                                                                                                 
+jane.smith@example.com         Los Angeles                                                                                                                                                              
+michael@example.com            Chicago                                                                                                                                                                  
+emily.b@example.com            Houston                                                                                                                                                                  
+david.lee@example.com          San Francisco                                                                                                                                                            
+
+
+SQL> SELECT * FROM ORDERS_3400 WHERE ORDER_DATE >=('01-FEB-2024');
+
+  ORDER_ID CUSTOMER_ID ORDER_DAT ORDER_TOTAL STATUS                                                                                                                                                     
+---------- ----------- --------- ----------- --------------------                                                                                                                                       
+       100           1 10-MAR-24      125.99 Processing                                                                                                                                                 
+       101           2 08-MAR-24        79.5 Shipped                                                                                                                                                    
+       102           3 05-MAR-24      210.25 Delivered                                                                                                                                                  
+       103           4 09-MAR-24      159.99 Processing                                                                                                                                                 
+       104           5 07-MAR-24       49.99 Delivered                                                                                                                                                  
+
+SQL> SELECT SUM(ORDER_TOTAL) AS TOTAL_REVENUE FROM ORDERS_3400;
+
+TOTAL_REVENUE                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+       625.72                                                                                                                                                                                           
+
+SQL> SELECT * FROM CUSTOMERS_3400 WHERE PHONE_NUMBER=NULL AND CITY='Los Angeles';
+
+no rows selected
+
+SQL> SELECT UPPER(LAST_NAME),EMAIL FROM CUSTOMERS_3400;
+
+UPPER(LAST EMAIL                                                                                                                                                                                        
+---------- ------------------------------                                                                                                                                                               
+DOE        john.doe@example.com                                                                                                                                                                         
+SMITH      jane.smith@example.com                                                                                                                                                                       
+JOHNSON    michael@example.com                                                                                                                                                                          
+BROWN      emily.b@example.com                                                                                                                                                                          
+LEE        david.lee@example.com                                                                                                                                                                        
+
+SQL> SELECT ORDER_ID,MAX(ORDER_TOTAL) FROM ORDERS_3400 GROUP BY ORDER_ID;
+
+  ORDER_ID MAX(ORDER_TOTAL)                                                                                                                                                                             
+---------- ----------------                                                                                                                                                                             
+       100           125.99                                                                                                                                                                             
+       102           210.25                                                                                                                                                                             
+       101             79.5                                                                                                                                                                             
+       104            49.99                                                                                                                                                                             
+       103           159.99                                                                                                                                                                             
+
+
+
+
+
+
+
+SQL> SELECT AVG(ORDER_TOTAL) FROM ORDERS_3400;
+
+AVG(ORDER_TOTAL)                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+         125.144                                                                                                                                                                                        
+
+SQL> SELECT * FROM CUSTOMERS_3400 JOIN ORDERS_3400 ON CUSTOMERS_3400.CUSTOMER_ID=ORDERS_3400.CUSTOMER_ID;
+
+CUSTOMER_ID FIRST_NAME LAST_NAME  EMAIL                          PHONE_NUMBER CITY                   ORDER_ID CUSTOMER_ID ORDER_DAT ORDER_TOTAL STATUS                                                  
+----------- ---------- ---------- ------------------------------ ------------ -------------------- ---------- ----------- --------- ----------- --------------------                                    
+          1 John       Doe        john.doe@example.com             1234567890 New York                    100           1 10-MAR-24      125.99 Processing                                              
+          2 Jane       Smith      jane.smith@example.com           9876543210 Los Angeles                 101           2 08-MAR-24        79.5 Shipped                                                 
+          3 Michael    Johnson    michael@example.com              4567890123 Chicago                     102           3 05-MAR-24      210.25 Delivered                                               
+          4 Emily      Brown      emily.b@example.com              3216540987 Houston                     103           4 09-MAR-24      159.99 Processing                                              
+          5 David      Lee        david.lee@example.com            5551234567 San Francisco               104           5 07-MAR-24       49.99 Delivered                                               
+
+
+
+SQL> SELECT * FROM ORDERS_3400 WHERE CUSTOMER_ID=5;
+
+  ORDER_ID CUSTOMER_ID ORDER_DAT ORDER_TOTAL STATUS                                                                                                                                                     
+---------- ----------- --------- ----------- --------------------                                                                                                                                       
+       104           5 07-MAR-24       49.99 Delivered                                                                                                                                                  
+
+SQL> SELECT * FROM CUSTOMERS_3400 INNER JOIN ORDERS_3400 ON CUSTOMERS_3400.CUSTOMER_ID=ORDERS_3400.CUSTOMER_ID;
+
+CUSTOMER_ID FIRST_NAME LAST_NAME  EMAIL                          PHONE_NUMBER CITY                   ORDER_ID CUSTOMER_ID ORDER_DAT ORDER_TOTAL STATUS                                                  
+----------- ---------- ---------- ------------------------------ ------------ -------------------- ---------- ----------- --------- ----------- --------------------                                    
+          1 John       Doe        john.doe@example.com             1234567890 New York                    100           1 10-MAR-24      125.99 Processing                                              
+          2 Jane       Smith      jane.smith@example.com           9876543210 Los Angeles                 101           2 08-MAR-24        79.5 Shipped                                                 
+          3 Michael    Johnson    michael@example.com              4567890123 Chicago                     102           3 05-MAR-24      210.25 Delivered                                               
+          4 Emily      Brown      emily.b@example.com              3216540987 Houston                     103           4 09-MAR-24      159.99 Processing                                              
+          5 David      Lee        david.lee@example.com            5551234567 San Francisco               104           5 07-MAR-24       49.99 Delivered                                               
+
+SQL> SELECT CUSTOMER_ID,SUM(ORDER_ID) FROM ORDERS_3400 GROUP BY CUSTOMER_ID;
+
+CUSTOMER_ID SUM(ORDER_ID)                                                                                                                                                                               
+----------- -------------                                                                                                                                                                               
+          1           100                                                                                                                                                                               
+          2           101                                                                                                                                                                               
+          4           103                                                                                                                                                                               
+          5           104                                                                                                                                                                               
+          3           102                                                                                                                                                                               
+
+
+SQL> SELECT * FROM ORDERS_3400 WHERE STATUS='Processing' AND ORDER_TOTAL>100;
+
+  ORDER_ID CUSTOMER_ID ORDER_DAT ORDER_TOTAL STATUS                                                                                                                                                     
+---------- ----------- --------- ----------- --------------------                                                                                                                                       
+       100           1 10-MAR-24      125.99 Processing                                                                                                                                                 
+       103           4 09-MAR-24      159.99 Processing                                                                                                                                                 
+
+SQL> SELECT STATUS,AVG(ORDER_TOTAL) FROM ORDERS_3400 GROUP BY STATUS;
+
+STATUS               AVG(ORDER_TOTAL)                                                                                                                                                                   
+-------------------- ----------------                                                                                                                                                                   
+Processing                     142.99                                                                                                                                                                   
+Shipped                          79.5                                                                                                                                                                   
+Delivered                      130.12                                                                                                                                                                   
+
+SQL> SELECT COUNT(ORDER_ID) FROM ORDERS_3400;
+
+COUNT(ORDER_ID)                                                                                                                                                                                         
+---------------                                                                                                                                                                                         
+              5                                                                                                                                                                                         
+
+SQL> ALTER TABLE CUSTOMERS_3400 RENAME COLUMN CITY TO CUSTOMER_CITY;
+
+Table altered.
+
+SQL> SELECT * FROM CUSTOMERS_3400;
+
+CUSTOMER_ID FIRST_NAME LAST_NAME  EMAIL                          PHONE_NUMBER CUSTOMER_CITY                                                                                                             
+----------- ---------- ---------- ------------------------------ ------------ --------------------                                                                                                      
+          1 John       Doe        john.doe@example.com             1234567890 New York                                                                                                                  
+          2 Jane       Smith      jane.smith@example.com           9876543210 Los Angeles                                                                                                               
+          3 Michael    Johnson    michael@example.com              4567890123 Chicago                                                                                                                   
+          4 Emily      Brown      emily.b@example.com              3216540987 Houston                                                                                                                   
+          5 David      Lee        david.lee@example.com            5551234567 San Francisco                                                                                                             
+
+
+
+SQL> DELETE FROM CUSTOMERS_3400 WHERE CUSTOMER_CITY='Los Angeles';
+DELETE FROM CUSTOMERS_3400 WHERE CUSTOMER_CITY='Los Angeles'
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (CSE23.C) violated - child record found 
+
+
+SQL> CREATE TABLE PRODUCTS_3400(PRODUCT_IS NUMBER,PRODUCT_NAME VARCHAR(20),PRICE NUMBER);
+
+Table created.
+
+SQL> ALTER TABLE CUSTOMERS_3400 ADD LOYALTY_POINTS INTEGER WHERE DEFAULT='0';
+ALTER TABLE CUSTOMERS_3400 ADD LOYALTY_POINTS INTEGER WHERE DEFAULT='0'
+                                                      *
+ERROR at line 1:
+ORA-01735: invalid ALTER TABLE option 
+
+
+SQL> UPDATE CUSTOMERS_3400 SET EMAIL='ankita@gmail.com' WHERE CUSTOMER_ID=1;
+
+1 row updated.
+
+SQL> SELECT * FROM CUSTOMERS_3400;
+
+CUSTOMER_ID FIRST_NAME LAST_NAME  EMAIL                          PHONE_NUMBER CUSTOMER_CITY                                                                                                             
+----------- ---------- ---------- ------------------------------ ------------ --------------------                                                                                                      
+          1 John       Doe        ankita@gmail.com                 1234567890 New York                                                                                                                  
+          2 Jane       Smith      jane.smith@example.com           9876543210 Los Angeles                                                                                                               
+          3 Michael    Johnson    michael@example.com              4567890123 Chicago                                                                                                                   
+          4 Emily      Brown      emily.b@example.com              3216540987 Houston                                                                                                                   
+          5 David      Lee        david.lee@example.com            5551234567 San Francisco                                                                                                             
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF

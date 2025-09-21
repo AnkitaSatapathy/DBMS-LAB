@@ -1,0 +1,152 @@
+SQL> SELECT Name FROM Studentss_3400 WHERE Age < ANY (SELECT Age FROM Studentss_3400 WHERE MAJOR = 'Physics');
+
+NAME                                                                            
+----------                                                                      
+John                                                                            
+Alice                                                                           
+Mike                                                                            
+Emily                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA > ANY (SELECT MAX(GPA) FROM Studentss_3400 WHERE MAJOR = 'Biology');
+
+no rows selected
+
+SQL>  SELECT Name FROM Studentss_3400 WHERE Age > ANY (SELECT MAX(Age) FROM Studentss_3400 WHERE MAJOR = 'Chemistry');
+
+NAME                                                                            
+----------                                                                      
+Alice                                                                           
+Sarah                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA < ANY (SELECT MAX(GPA) FROM Studentss_3400 WHERE MAJOR = 'Physics');
+
+NAME                                                                            
+----------                                                                      
+John                                                                            
+Mike                                                                            
+Emily                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA > ALL (SELECT GPA FROM Studentss_3400 WHERE MAJOR = 'Physics');
+
+NAME                                                                            
+----------                                                                      
+Alice                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE Age > ALL (SELECT Age FROM Studentss_3400 WHERE MAJOR = 'Biology');
+
+NAME                                                                            
+----------                                                                      
+Sarah                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA < ALL (SELECT GPA FROM Studentss_3400 WHERE MAJOR = 'Chemistry');
+
+no rows selected
+
+SQL> SELECT Name FROM Studentss_3400 WHERE Age > ALL (SELECT Age FROM Studentss_3400 WHERE MAJOR IN ('Biology', 'Chemistry'));
+
+NAME                                                                            
+----------                                                                      
+Sarah                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA > ALL (SELECT GPA FROM Studentss_3400 WHERE MAJOR IN ('Physics', 'Chemistry'));
+
+NAME                                                                            
+----------                                                                      
+Alice                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE EXISTS (SELECT * FROM Studentss_3400 WHERE MAJOR = 'Physics');
+
+NAME                                                                            
+----------                                                                      
+John                                                                            
+Alice                                                                           
+Mike                                                                            
+Sarah                                                                           
+Emily                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA > 3.7 AND MAJOR = 'Chemistry' AND EXISTS (SELECT * FROM Studentss_3400 WHERE MAJOR = 'Chemistry');
+
+no rows selected
+
+SQL> SELECT Name FROM Studentss_3400 WHERE Age > 22 AND MAJOR = 'Biology' AND EXISTS (SELECT * FROM Studentss_3400 WHERE MAJOR = 'Biology');
+
+no rows selected
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA < 3.5 AND MAJOR = 'Physics' AND EXISTS (SELECT * FROM Studentss_3400 WHERE MAJOR = 'Physics');
+
+no rows selected
+
+SQL> SELECT Name FROM Studentss_3400 s1 WHERE GPA > (SELECT AVG(GPA) FROM Studentss_3400 WHERE MAJOR = 'Physics') AND MAJOR = 'Physics';
+
+NAME                                                                            
+----------                                                                      
+Sarah                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE NOT EXISTS (SELECT * FROM Studentss_3400 WHERE MAJOR = 'Physics');
+
+no rows selected
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA <= 3.7 AND MAJOR = 'Chemistry' AND NOT EXISTS (SELECT * FROM Studentss_3400 WHERE GPA > 3.7 AND MAJOR = 'Chemistry');
+
+NAME                                                                            
+----------                                                                      
+Mike                                                                            
+
+SQL> SELECT Name FROM Studentss_3400 WHERE Age <= 22 AND MAJOR = 'Biology' AND NOT EXISTS (SELECT * FROM Studentss_3400 WHERE Age > 22 AND MAJOR = 'Biology');
+
+NAME                                                                            
+----------                                                                      
+Alice                                                                           
+Emily                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 WHERE GPA >= 3.5 AND MAJOR = 'Physics' AND NOT EXISTS (SELECT * FROM Studentss_3400 WHERE GPA < 3.5 AND MAJOR = 'Physics');
+
+NAME                                                                            
+----------                                                                      
+John                                                                            
+Sarah                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 s1 WHERE GPA <= (SELECT AVG(GPA) FROM Studentss_3400 WHERE MAJOR = 'Physics') AND MAJOR = 'Physics';
+
+NAME                                                                            
+----------                                                                      
+John                                                                            
+
+SQL> SELECT Name FROM Studentss_3400 s1 WHERE GPA > (SELECT AVG(GPA) FROM Studentss_3400 s2 WHERE s2.MAJOR = s1.MAJOR);
+
+NAME                                                                            
+----------                                                                      
+Alice                                                                           
+Sarah                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 s1 WHERE Age > (SELECT AVG(Age) FROM Studentss_3400 s2 WHERE s2.MAJOR = s1.MAJOR);
+
+NAME                                                                            
+----------                                                                      
+Alice                                                                           
+Sarah                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 s1 WHERE GPA > (SELECT AVG(GPA) FROM Studentss_3400 s2 WHERE s2.Age > s1.Age);
+
+NAME                                                                            
+----------                                                                      
+Alice                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 s1 WHERE GPA > (SELECT AVG(GPA) FROM Studentss_3400 s2 WHERE s2.Age < s1.Age);
+
+NAME                                                                            
+----------                                                                      
+Sarah                                                                           
+Alice                                                                           
+
+SQL> SELECT Name FROM Studentss_3400 s1 WHERE GPA > (SELECT AVG(GPA) FROM Studentss_3400 s2 WHERE s2.Age = s1.Age);
+
+NAME                                                                            
+----------                                                                      
+Emily                                                                           
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF

@@ -1,0 +1,385 @@
+SQL> create table Student_3400(StudentID number PRIMARY KEY,FirstName varchar(20),LastName varchar(20),Age number,Grade varchar(6));
+
+Table created.
+
+SQL> insert into Student_3400 values(1,'John','Doe',20,'A');
+
+1 row created.
+
+SQL> insert into Student_3400 values(2,'Jane','Smith',22,'B');
+
+1 row created.
+
+SQL> insert into Student_3400 values(3,'Tom','Jones',21,'C');
+
+1 row created.
+
+SQL> insert into Student_3400 values(4,'Sara','Williams',19,'A');
+
+1 row created.
+
+SQL> insert into Student_3400 values(5,'Mike','Johnson',23,'B');
+
+1 row created.
+
+SQL> insert into Student_3400 values(6,'Emily','Brown',20,'B');
+
+1 row created.
+
+SQL> set linesize 200;
+
+
+
+SQL> select * from Student_3400;
+
+ STUDENTID FIRSTNAME            LASTNAME                    AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         1 John                 Doe                          20 A                                                                                                                                       
+         2 Jane                 Smith                        22 B                                                                                                                                       
+         3 Tom                  Jones                        21 C                                                                                                                                       
+         4 Sara                 Williams                     19 A                                                                                                                                       
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         6 Emily                Brown                        20 B                                                                                                                                       
+
+6 rows selected.
+
+SQL> create table Courses_3400(CourseID number,CourseName varchar(20),StudentID number REFERENCES Student_3400 (StudentID),CONSTRAINT C2 PRIMARY KEY (StudentID,CourseID));
+
+Table created.
+
+SQL> insert into Courses_3400 values(101,'Math',1);
+
+1 row created.
+
+SQL> insert into Courses_3400 values(102,'English',2);
+
+1 row created.
+
+SQL> insert into Courses_3400 values(103,'History',3);
+
+1 row created.
+
+SQL> insert into Courses_3400 values(104,'Science',4);
+
+1 row created.
+
+SQL> insert into Courses_3400 values(105,'Programming',5);
+
+1 row created.
+
+SQL> set linesize 200;
+
+SQL> select * from Courses_3400;
+
+  COURSEID COURSENAME            STUDENTID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+       101 Math                          1                                                                                                                                                              
+       102 English                       2                                                                                                                                                              
+       103 History                       3                                                                                                                                                              
+       104 Science                       4                                                                                                                                                              
+       105 Programming                   5 
+
+                                                                                                                                                             
+
+
+
+
+SQL> select FirstName,LastName from Student_3400;
+FIRSTNAME            LASTNAME                                                                                                                                                                           
+-------------------- --------------------                                                                                                                                                               
+John                 Doe                                                                                                                                                                                
+Jane                 Smith                                                                                                                                                                              
+Tom                  Jones                                                                                                                                                                              
+Sara                 Williams                                                                                                                                                                           
+Mike                 Johnson                                                                                                                                                                            
+Emily                Brown                                                                                                                                                                              
+
+6 rows selected.
+
+
+
+SQL> select count(*) as TOTAL_STUDENTS from Student_3400;
+
+TOTAL_STUDENTS                                                                                                                                                                                          
+--------------                                                                                                                                                                                          
+             6                                                                                                                                                                                          
+
+
+
+SQL> select * from Student_3400 where Age=(select max(Age) from Student_3400);
+
+ STUDENTID FIRSTNAME            LASTNAME                    AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+
+
+
+
+SQL> update Student_3400 set Grade='A+' where FirstName='Jane';
+1 row updated.
+
+SQL> select * from Student_3400;
+
+ STUDENTID FIRSTNAME            LASTNAME                    AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         1 John                 Doe                          20 A                                                                                                                                       
+         2 Jane                 Smith                        22 A+                                                                                                                                      
+         3 Tom                  Jones                        21 C                                                                                                                                       
+         4 Sara                 Williams                     19 A                                                                                                                                       
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         6 Emily                Brown                        20 B                                                                                                                                       
+6 rows selected.
+SQL> insert into Courses_3400 values(106,'Chemistry',2);
+
+1 row created.
+
+SQL> select * from Courses_3400;
+
+  COURSEID COURSENAME            STUDENTID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+       101 Math                          1                                                                                                                                                              
+       102 English                       2                                                                                                                                                              
+       103 History                       3                                                                                                                                                              
+       104 Science                       4                                                                                                                                                              
+       105 Programming                   5                                                                                                                                                              
+       106 Chemistry                     2                                                                                                                                                              
+
+6 rows selected.
+
+
+
+
+SQL> delete from Courses_3400 where CourseID=103;
+
+1 row deleted.
+
+SQL> select * from Courses_3400;
+
+  COURSEID COURSENAME            STUDENTID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+       101 Math                          1                                                                                                                                                              
+       102 English                       2                                                                                                                                                              
+       104 Science                       4                                                                                                                                                              
+       105 Programming                   5                                                                                                                                                              
+       106 Chemistry                     2                                                                                                                                                              
+
+
+
+
+SQL> select avg(Age) as AVERAGE_AGE from Student_3400;
+
+AVERAGE_AGE                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+ 20.8333333                                                                                                                                                                                             
+
+SQL> select DISTINCT Grade from Student_3400;
+
+GRADE                                                                                                                                                                                                   
+------                                                                                                                                                                                                 A                                                                                                                                                                                                       
+A+                                                                                                                                                                                                      
+C                                                                                                                                                                                                       
+B                                                                                                                                                                                                       
+
+
+
+SQL> select CourseName from Courses_3400 where StudentID=2;
+
+COURSENAME                                                                                                                                                                                              
+--------------------                                                                                                                                                                                    
+English                                                                                                                                                                                                 
+Chemistry                                                                                                                                                                                               
+
+
+
+
+SQL> select Grade,count(*) from Student_3400 group by(Grade);
+
+GRADE    COUNT(*)                                                                                                                                                                                       
+------ ----------                                                                                                                                                                                       
+A               2                                                                                                                                                                                       
+A+              1                                                                                                                                                                                       
+C               1                                                                                                                                                                                       
+B               2                                                                                                                                                                                       
+
+
+
+
+SQL> select * from Student_3400 where age>21 and Grade='B';
+
+ STUDENTID FIRSTNAME            LASTNAME                    AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+
+
+
+
+SQL> update Student_3400 set Age=22 where FirstName='John';
+
+1 row updated.
+SQL> select * from Student_3400;
+
+ STUDENTID FIRSTNAME            LASTNAME                    AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         1 John                 Doe                          22 A                                                                                                                                       
+         2 Jane                 Smith                        22 A+                                                                                                                                      
+         3 Tom                  Jones                        21 C                                                                                                                                       
+         4 Sara                 Williams                     19 A                                                                                                                                       
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         6 Emily                Brown                        20 B                                                                                                                                       
+
+6 rows selected.
+
+
+
+
+
+SQL> insert into Student_3400 values(7,'Alex','Turner',25,'C');
+
+1 row created.
+
+SQL> select * from Student_3400;
+
+ STUDENTID FIRSTNAME            LASTNAME                    AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         1 John                 Doe                          22 A                                                                                                                                       
+         2 Jane                 Smith                        22 A+                                                                                                                                      
+         3 Tom                  Jones                        21 C                                                                                                                                       
+         4 Sara                 Williams                     19 A                                                                                                                                       
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         6 Emily                Brown                        20 B                                                                                                                                       
+         7 Alex                 Turner                       25 C                                                                                                                                       
+
+7 rows selected.
+
+
+
+
+
+SQL> delete from Student_3400 where Grade='C';
+
+2 rows deleted.
+
+SQL> select * from Student_3400;
+ STUDENTID FIRSTNAME            LASTNAME                    AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         1 John                 Doe                          22 A                                                                                                                                       
+         2 Jane                 Smith                        22 A+                                                                                                                                      
+         4 Sara                 Williams                     19 A                                                                                                                                       
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         6 Emily                Brown                        20 B                                                                                                                                       
+
+
+
+
+
+SQL> select COUNT(DISTINCT Grade)as TOTAL_DISTINCTGRADE from Student_3400;
+
+TOTAL_DISTINCTGRADE                                                                                                                                                                                     
+-------------------                                                                                                                                                                                     
+                  3                                                                                                                                                                                     
+
+
+
+SQL> RENAME Courses_3400 to Enrollments_3400;
+
+Table renamed.
+
+SQL> select * from Enrollments_3400;
+
+  COURSEID COURSENAME            STUDENTID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+       101 Math                          1                                                                                                                                                              
+       102 English                       2                                                                                                                                                              
+       104 Science                       4                                                                                                                                                              
+       105 Programming                   5                                                                                                                                                              
+       106 Chemistry                     2                                                                                                                                                              
+
+
+
+
+SQL> alter table Student_3400 RENAME COLUMN LastName to Surname;
+
+Table altered.
+
+SQL> select * from Student_3400;
+ STUDENTID FIRSTNAME            SURNAME                     AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         1 John                 Doe                          22 A                                                                                                                                       
+         2 Jane                 Smith                        22 A+                                                                                                                                      
+         4 Sara                 Williams                     19 A                                                                                                                                       
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         6 Emily                Brown                        20 B                                                                                                                                       
+
+SQL> alter table Student_3400 add PHONE_NUMBER number;
+
+Table altered.
+
+SQL> select * from Student_3400;
+
+ STUDENTID FIRSTNAME            SURNAME          AGE GRADE  PHONE_NUMBER                                                                                                                     
+---------- -------------------- ---------------- --- ------ ------------                                                                                                                  
+         1 John                 Doe               22 A                                                                                                                                       
+         2 Jane                 Smith             22 A+                                                                                                                                      
+         4 Sara                 Williams          19 A                                                                                                                                       
+         5 Mike                 Johnson           23 B                                                                                                                                       
+         6 Emily                Brown             20 B                                                                                                                                       
+
+
+
+
+
+SQL> ALTER TABLE Student_3400 DROP COLUMN PHONE_NUMBER;
+
+Table altered.
+
+SQL> select * from Student_3400;
+
+ STUDENTID FIRSTNAME            SURNAME                 AGE GRADE                                                                                                                                   
+---------- -------------------- ---------------------- ---- -----                                                                                                                                 
+         1 John                 Doe                      22 A                                                                                                                                       
+         2 Jane                 Smith                    22 A+                                                                                                                                      
+         4 Sara                 Williams                 19 A                                                                                                                                       
+         5 Mike                 Johnson                  23 B                                                                                                                                       
+         6 Emily                Brown                    20 B                                                                                                                                       
+
+
+
+SQL> select * from Student_3400 order by Age DESC;
+
+ STUDENTID FIRSTNAME            SURNAME                     AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         1 John                 Doe                          22 A                                                                                                                                       
+         2 Jane                 Smith                        22 A+                                                                                                                                      
+         6 Emily                Brown                        20 B                                                                                                                                       
+         4 Sara                 Williams                     19 A                                                                                                                                       
+
+
+
+
+SQL> select * from Student_3400 where Age BETWEEN 18 AND 22;
+
+ STUDENTID FIRSTNAME            SURNAME                     AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         1 John                 Doe                          22 A                                                                                                                                       
+         2 Jane                 Smith                        22 A+                                                                                                                                      
+         4 Sara                 Williams                     19 A                                                                                                                                       
+         6 Emily                Brown                        20 B                                                                                                                                       
+
+
+
+SQL> select * from Student_3400 order by Surname ASC;
+
+ STUDENTID FIRSTNAME            SURNAME                     AGE GRADE                                                                                                                                   
+---------- -------------------- -------------------- ---------- ------                                                                                                                                  
+         6 Emily                Brown                        20 B                                                                                                                                       
+         1 John                 Doe                          22 A                                                                                                                                       
+         5 Mike                 Johnson                      23 B                                                                                                                                       
+         2 Jane                 Smith                        22 A+                                                                                                                                      
+         4 Sara                 Williams                     19 A                                                                                                                                       
+
+SQL> commit;
+
+Commit complete.
+
+SQL> spool off

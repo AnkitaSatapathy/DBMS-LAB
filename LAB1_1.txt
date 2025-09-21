@@ -1,0 +1,21 @@
+SQL> create table Employee(employee_id integer,employee_name Varchar(30),job_title Varchar(30),hire_date date,salary integer);
+create table Employee(employee_id integer,employee_name Varchar(30),job_title Varchar(30),hire_date date,salary integer)
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> create table Employee_List(employee_id integer,employee_name Varchar(30),job_title Varchar(30),hire_date date,salary integer);
+
+Table created.
+
+SQL> insert into Employee_List values(1,'John Doe','Manager',to_date('2022-01-01','yyyy-mm-dd),80000);
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> insert into Employee_List values(1,'John Doe','Manager',to_date('2022-01-01','yyyy-mm-dd'),80000);
+
+1 row created.
+
+SQL> SPOOL OFF

@@ -1,0 +1,84 @@
+SQL> Select * from STUDENT_;
+
+   ROLL_NO NAME                           STUDENT_ID      PH_NO                 
+---------- ------------------------------ ---------- ----------                 
+  22053400 ANKITA                              16799 8249196666                 
+  22053406 ASIPU                               17007 6483534738                 
+  22053416 BARSHA                              19603 9785674352                 
+  22053398 ANISHA                              12232 2342342341                 
+  22053477 VANSHIKA                              876 1233454567                 
+
+SQL> Select * from ACCOUNT;
+
+HOLDER_NAME                    ACCOUNT_ID      PH_NO ACCOUNT_TYPE               
+------------------------------ ---------- ---------- --------------------       
+JOHN                                 9811 1208764563 SAVINGS                    
+NIKHIL                               1198 7766889956 FD                         
+ADYASHA                              2323 5544667380 FD                         
+ADYASHA                              8878 3324113567 SAVINGS                    
+PALLAVI                              1111 9878976540 SAVINGS                    
+AYESHA                               1187 7658954000 FEMALE                     
+AYUSH                                8765 9898765489 MALE                       
+ADITYA                               1786 6547890076 MALE                       
+ANKITA                               5464 1234568796 FEMALE                     
+
+9 rows selected.
+
+SQL> Select * from CUSTOMER;
+
+NAME                           CUSTOMER_ID      PH_NO CITY                      
+------------------------------ ----------- ---------- --------------------      
+ANKITA                                  11 1208764563 BBSR                      
+ANISHA                                  22 8765679874 BLG                       
+ASIPU                                   33 2341235674 BAM                       
+BARSHA                                  44 6758900987 CTC                       
+VANSHIKA                                55 1123453678 LUC                       
+
+SQL> Select * from PRODUCT;
+
+NAME                           PRODUCT_ID      PRICE COLOR                      
+------------------------------ ---------- ---------- --------------------       
+JAM                                  1122        120 RED                        
+ATTA                                 2233        240 WHITE                      
+BREAD                                3344         40 WHITE                      
+CHIPS                                4455         20 YELLOW                     
+MILK                                 5566         38 WHITE                      
+
+SQL> Select * from EMPLOYEE;
+
+NAME                           EMPLOYEE_ID      PH_NO                           
+------------------------------ ----------- ----------                           
+DESIGNATION                                                                     
+------------------------------                                                  
+JOHN MISHRA                         223344 8567498356                           
+EXECUTIVE                                                                       
+                                                                                
+ANUSHKA NANDA                        12345 6785436287                           
+ARCHITECT                                                                       
+                                                                                
+AYUSH SINGH                          99999 3452678192                           
+PROGRAMMER                                                                      
+                                                                                
+
+NAME                           EMPLOYEE_ID      PH_NO                           
+------------------------------ ----------- ----------                           
+DESIGNATION                                                                     
+------------------------------                                                  
+AYUSHI SHARMA                        55443 8796543216                           
+ANALYST                                                                         
+                                                                                
+RISHAB PAL                           78678 9675849370                           
+DEVELOPER                                                                       
+                                                                                
+
+SQL> Select * from PERSON;
+
+NAME                            PERSON_ID      PH_NO GENDER                     
+------------------------------ ---------- ---------- --------------------       
+JOHN                                 9811 1208764563 MALE                       
+ANKITA                               5464 1234568796 FEMALE                     
+ADITYA                               1786 6547890076 MALE                       
+AYUSH                                8765 9898765489 MALE                       
+AYESHA                               1187 7658954000 FEMALE                     
+
+SQL> SPOOL OFF

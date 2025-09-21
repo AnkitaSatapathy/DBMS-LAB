@@ -1,0 +1,316 @@
+SQL> SET LINESIZE 200;
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY                                                                                                          
+----------- ------------------------------ ------------------------------ --------- ----------                                                                                                          
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      60000                                                                                                          
+          4 Alice Brown                    Designer                       05-APR-22      75000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      62000                                                                                                          
+
+10 rows selected.
+
+SQL> SELECT * FROM EMPLOYEELIST WHERE JOB_TITLE='MANAGER';
+
+no rows selected
+
+SQL> SELECT * FROM EMPLOYEELIST WHERE JOB_TITLE='Manager';
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY                                                                                                          
+----------- ------------------------------ ------------------------------ --------- ----------                                                                                                          
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+
+SQL> update employeelist set salary = salary + (0.10*salary) where job_title='Analyst';
+
+2 rows updated.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY                                                                                                          
+----------- ------------------------------ ------------------------------ --------- ----------                                                                                                          
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Designer                       05-APR-22      75000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+
+10 rows selected.
+
+SQL> select * from employeelist where HIRE_DATE<('2022-07-01');
+select * from employeelist where HIRE_DATE<('2022-07-01')
+                                            *
+ERROR at line 1:
+ORA-01861: literal does not match format string 
+
+
+SQL> select * from employeelist where HIRE_DATE<('01-JUL-22');
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY                                                                                                          
+----------- ------------------------------ ------------------------------ --------- ----------                                                                                                          
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Designer                       05-APR-22      75000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+
+6 rows selected.
+
+SQL> select * from employeelist order by SALARY DESC;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY                                                                                                          
+----------- ------------------------------ ------------------------------ --------- ----------                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          4 Alice Brown                    Designer                       05-APR-22      75000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+
+10 rows selected.
+
+SQL> alter table employeelist add 'PHONE_NUMBER' INTEGER;
+alter table employeelist add 'PHONE_NUMBER' INTEGER
+                             *
+ERROR at line 1:
+ORA-00904: : invalid identifier 
+
+
+SQL> alter table employeelist add PHONE_NUMBER INTEGER;
+
+Table altered.
+
+SQL> ALTER TABLE EMPLOYEELIST ALTER PHONE_NUMBER SET DEFAULT 111;
+ALTER TABLE EMPLOYEELIST ALTER PHONE_NUMBER SET DEFAULT 111
+                         *
+ERROR at line 1:
+ORA-01735: invalid ALTER TABLE option 
+
+
+SQL> ALTER TABLE EMPLOYEELIST ALTER PHONE_NUMBER SET DEFAULT 111;
+ALTER TABLE EMPLOYEELIST ALTER PHONE_NUMBER SET DEFAULT 111
+                         *
+ERROR at line 1:
+ORA-01735: invalid ALTER TABLE option 
+
+
+SQL> ALTER PHONE_NUMBER SET DEFAULT 111;
+ALTER PHONE_NUMBER SET DEFAULT 111
+      *
+ERROR at line 1:
+ORA-00940: invalid ALTER command 
+
+
+SQL> ALTER TABLE EMPLOYEELIST ALTER PHONE_NO SET DEFAULT 111;
+ALTER TABLE EMPLOYEELIST ALTER PHONE_NO SET DEFAULT 111
+                         *
+ERROR at line 1:
+ORA-01735: invalid ALTER TABLE option 
+
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY PHONE_NUMBER                                                                                             
+----------- ------------------------------ ------------------------------ --------- ---------- ------------                                                                                             
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Designer                       05-APR-22      75000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+
+10 rows selected.
+
+SQL> ALTER TABLE EMPLOYEELIST MODIFY PHONE_NUMBER DEFAULT '111';
+
+Table altered.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY PHONE_NUMBER                                                                                             
+----------- ------------------------------ ------------------------------ --------- ---------- ------------                                                                                             
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Designer                       05-APR-22      75000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+
+10 rows selected.
+
+SQL> ALTER TABLE EMPLOYEELIST MODIFY PHONE_NUMBER DEFAULT 111;
+
+Table altered.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY PHONE_NUMBER                                                                                             
+----------- ------------------------------ ------------------------------ --------- ---------- ------------                                                                                             
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Designer                       05-APR-22      75000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+
+10 rows selected.
+
+SQL> UPDATE EMPLOYEELIST SET JOB_TITLE= 'Analyst' where EMPLOYEE_NAME= 'Alice Brown';
+
+1 row updated.
+
+SQL> UPDATE EMPLOYEELIST SET SALARY= 70000 where EMPLOYEE_NAME= 'Alice Brown';
+
+1 row updated.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY PHONE_NUMBER                                                                                             
+----------- ------------------------------ ------------------------------ --------- ---------- ------------                                                                                             
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Analyst                        05-APR-22      70000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+
+10 rows selected.
+
+SQL> ALTER TABLE EMPLOYEELIST MODIFY PHONE_NUMBER INTEGER DEFAULT '111';
+
+Table altered.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY PHONE_NUMBER                                                                                             
+----------- ------------------------------ ------------------------------ --------- ---------- ------------                                                                                             
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Analyst                        05-APR-22      70000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+
+10 rows selected.
+
+SQL> ALTER TABLE EMPLOYEELIST DROP COLUMN PHONE_NUMBER;
+
+Table altered.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY                                                                                                          
+----------- ------------------------------ ------------------------------ --------- ----------                                                                                                          
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Analyst                        05-APR-22      70000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+
+10 rows selected.
+
+SQL> ALTER TABLE EMPLOYEELIST ADD PHONE_NUMBER VARCHAR(30) DEFAULT '111';
+
+Table altered.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY PHONE_NUMBER                                                                                             
+----------- ------------------------------ ------------------------------ --------- ---------- ------------------------------                                                                           
+          1 John Doe                       Manager                        01-JAN-22      80000 111                                                                                                      
+          2 Jane Smith                     Developer                      15-FEB-22      70000 111                                                                                                      
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000 111                                                                                                      
+          4 Alice Brown                    Analyst                        05-APR-22      70000 111                                                                                                      
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000 111                                                                                                      
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000 111                                                                                                      
+          7 David Kim                      Engineer                       01-JUL-22      85000 111                                                                                                      
+          8 Grace Lee                      Manager                        10-AUG-22      90000 111                                                                                                      
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000 111                                                                                                      
+         10 Emily Wang                     Analyst                        15-OCT-22      68200 111                                                                                                      
+
+10 rows selected.
+
+SQL> ALTER TABLE EMPLOYEELIST ADD CONSTRAINT PK_EMPLOYEE_ID PRIMARY KEY(EMPLOYEE_ID);
+
+Table altered.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY PHONE_NUMBER                                                                                             
+----------- ------------------------------ ------------------------------ --------- ---------- ------------------------------                                                                           
+          1 John Doe                       Manager                        01-JAN-22      80000 111                                                                                                      
+          2 Jane Smith                     Developer                      15-FEB-22      70000 111                                                                                                      
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000 111                                                                                                      
+          4 Alice Brown                    Analyst                        05-APR-22      70000 111                                                                                                      
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000 111                                                                                                      
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000 111                                                                                                      
+          7 David Kim                      Engineer                       01-JUL-22      85000 111                                                                                                      
+          8 Grace Lee                      Manager                        10-AUG-22      90000 111                                                                                                      
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000 111                                                                                                      
+         10 Emily Wang                     Analyst                        15-OCT-22      68200 111                                                                                                      
+
+10 rows selected.
+
+SQL> ALTER TABLE EMPLOYEELIST DROP COLUMN PHONE_NUMBER;
+
+Table altered.
+
+SQL> SELECT * FROM EMPLOYEELIST;
+
+EMPLOYEE_ID EMPLOYEE_NAME                  JOB_TITLE                      HIRE_DATE     SALARY                                                                                                          
+----------- ------------------------------ ------------------------------ --------- ----------                                                                                                          
+          1 John Doe                       Manager                        01-JAN-22      80000                                                                                                          
+          2 Jane Smith                     Developer                      15-FEB-22      70000                                                                                                          
+          3 Bob Johnson                    Analyst                        10-MAR-22      66000                                                                                                          
+          4 Alice Brown                    Analyst                        05-APR-22      70000                                                                                                          
+          5 Charlie Wilson                 Tester                         20-MAY-22      65000                                                                                                          
+          6 Eva Martinez                   Administrator                  15-JUN-22      70000                                                                                                          
+          7 David Kim                      Engineer                       01-JUL-22      85000                                                                                                          
+          8 Grace Lee                      Manager                        10-AUG-22      90000                                                                                                          
+          9 Tom Mitchell                   Developer                      05-SEP-22      72000                                                                                                          
+         10 Emily Wang                     Analyst                        15-OCT-22      68200                                                                                                          
+
+10 rows selected.
+
+SQL> SPOOL OFF

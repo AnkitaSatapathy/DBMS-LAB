@@ -1,0 +1,94 @@
+SQL> create table JOB_3400(ID number PRIMARY KEY,NAME varchar(30),TITLE varchar(30),SALARY number,BONUS number);
+
+Table created.
+
+SQL> insert into JOB_3400 values(2345,'BOB JOHNSON','ANALYST',75000,4000);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(5467,'ALICE BROWN','DESIGNER',85000,5000);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(2224,'JOHN WATSON','ANALYST',65000,7000);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(9898,'EVA STELLE','DESIGNER',59000,2300);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(6666,'GRACE LEE','DESIGNER',95000,5600);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(1124,'VIKAS DAS','ENGINEER',99000,9000);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(5346,'SHARON RAY','ENGINEER',49000,6000);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(1098,'ANMOL SINGH','ANALYST',66000,6000);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(8080,'OLIVER RED','DESIGNER',64000,6000);
+
+1 row created.
+
+SQL> insert into JOB_3400 values(3333,'TOM JACKSON','DEVELOPER',72000,5000);
+
+1 row created.
+
+SQL> set linesize 200;
+SQL> SELECT * from JOB_3400;
+
+        ID NAME                           TITLE                              SALARY      BONUS                                                                                                          
+---------- ------------------------------ ------------------------------ ---------- ----------                                                                                                          
+      2345 BOB JOHNSON                    ANALYST                             75000       4000                                                                                                          
+      5467 ALICE BROWN                    DESIGNER                            85000       5000                                                                                                          
+      2224 JOHN WATSON                    ANALYST                             65000       7000                                                                                                          
+      9898 EVA STELLE                     DESIGNER                            59000       2300                                                                                                          
+      6666 GRACE LEE                      DESIGNER                            95000       5600                                                                                                          
+      1124 VIKAS DAS                      ENGINEER                            99000       9000                                                                                                          
+      5346 SHARON RAY                     ENGINEER                            49000       6000                                                                                                          
+      1098 ANMOL SINGH                    ANALYST                             66000       6000                                                                                                          
+      8080 OLIVER RED                     DESIGNER                            64000       6000                                                                                                          
+      3333 TOM JACKSON                    DEVELOPER                           72000       5000                                                                                                          
+
+10 rows selected.
+
+SQL> SELECT TITLE,min(SALARY) as MINIMUM_SALARY,max(SALARY) as MAXIMUM_SALARY from JOB_3400 group by(TITLE);
+
+TITLE                          MINIMUM_SALARY MAXIMUM_SALARY                                                                                                                                            
+------------------------------ -------------- --------------                                                                                                                                            
+DESIGNER                                59000          95000                                                                                                                                            
+ANALYST                                 65000          75000                                                                                                                                            
+ENGINEER                                49000          99000                                                                                                                                            
+DEVELOPER                               72000          72000                                                                                                                                            
+
+SQL> SELECT TITLE,count(*) from JOB_3400 group by(TITLE);
+
+TITLE                            COUNT(*)                                                                                                                                                               
+------------------------------ ----------                                                                                                                                                               
+DESIGNER                                4                                                                                                                                                               
+ANALYST                                 3                                                                                                                                                               
+ENGINEER                                2                                                                                                                                                               
+DEVELOPER                               1                                                                                                                                                               
+
+SQL> SELECT TITLE,sum(SALARY) as TOTAL_SALARY,avg(SALARY) as AVERAGE_SALARY from JOB_3400 group by(TITLE);
+
+TITLE                          TOTAL_SALARY AVERAGE_SALARY                                                                                                                                              
+------------------------------ ------------ --------------                                                                                                                                              
+DESIGNER                             303000          75750                                                                                                                                              
+ANALYST                              206000     68666.6667                                                                                                                                              
+ENGINEER                             148000          74000                                                                                                                                              
+DEVELOPER                             72000          72000                                                                                                                                              
+
+SQL> commit;
+
+Commit complete.
+
+SQL> spool off
